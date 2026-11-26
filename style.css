@@ -1,0 +1,4657 @@
+﻿/* ===== KENISTY APP UNIFIED BUNDLE CSS ===== */
+
+/* FILE: base.css */
+/* ========================================================================= */
+/* تطبيق الكنيسة القبطية الأرثوذكسية - ملف التنسيقات العامة (Styles)        */
+/* ========================================================================= */
+
+html, body {
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+#mobileAppFrame {
+  height: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ========================================================================= */
+/* RESPONSIVE APP FRAME & ADAPTIVE LAYOUT (التصميم المتجاوب لجميع الشاشات) */
+/* ========================================================================= */
+
+.responsive-app-frame {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  transition: max-width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 640px) {
+  .responsive-app-frame {
+    max-width: 44rem; /* 704px - Tablet Portrait */
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-app-frame {
+    max-width: 56rem; /* 896px - Tablet Landscape */
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-app-frame {
+    max-width: 72rem; /* 1152px - Desktop */
+  }
+}
+
+@media (min-width: 1280px) {
+  .responsive-app-frame {
+    max-width: 80rem; /* 1280px - Wide Desktop */
+  }
+}
+
+/* Phone Simulator Mode override (عند تشغيل وضع محاكي الموبايل على الديسكتوب) */
+html.phone-frame-mode .responsive-app-frame,
+body.phone-frame-mode .responsive-app-frame,
+html.phone-frame-mode #mobileAppFrame,
+body.phone-frame-mode #mobileAppFrame,
+html.phone-frame-mode #churchOwnerPortalModal,
+body.phone-frame-mode #churchOwnerPortalModal,
+html.phone-frame-mode #superAdminPortalModal,
+body.phone-frame-mode #superAdminPortalModal,
+html.phone-frame-mode #userProfileModal,
+body.phone-frame-mode #userProfileModal,
+html.phone-frame-mode #fullWhatsAppChatView,
+body.phone-frame-mode #fullWhatsAppChatView,
+html.phone-frame-mode #notificationsModal,
+body.phone-frame-mode #notificationsModal,
+html.phone-frame-mode #holyBibleBrowserFullView,
+body.phone-frame-mode #holyBibleBrowserFullView,
+html.phone-frame-mode #katamarosBrowserFullView,
+body.phone-frame-mode #katamarosBrowserFullView,
+html.phone-frame-mode #kholagyFullReaderView,
+body.phone-frame-mode #kholagyFullReaderView,
+html.phone-frame-mode #tasbehaFullReaderView,
+body.phone-frame-mode #tasbehaFullReaderView,
+html.phone-frame-mode #agpeyaFullReaderView,
+body.phone-frame-mode #agpeyaFullReaderView,
+html.phone-frame-mode #fractionsFullReaderView,
+body.phone-frame-mode #fractionsFullReaderView,
+html.phone-frame-mode #tomorrowReadingsFullView,
+body.phone-frame-mode #tomorrowReadingsFullView,
+html.phone-frame-mode #bibleStudyFullView,
+body.phone-frame-mode #bibleStudyFullView,
+html.phone-frame-mode #dailyVisitationFullView,
+body.phone-frame-mode #dailyVisitationFullView,
+html.phone-frame-mode #churchForumFullView,
+body.phone-frame-mode #churchForumFullView,
+html.phone-frame-mode #ownerAccountsAnalyticsFullView,
+body.phone-frame-mode #ownerAccountsAnalyticsFullView,
+html.phone-frame-mode #ownerAppointmentsFullView,
+body.phone-frame-mode #ownerAppointmentsFullView,
+html.phone-frame-mode #ownerWhatsAppGatewayModal,
+body.phone-frame-mode #ownerWhatsAppGatewayModal,
+html.phone-frame-mode #appBottomNav,
+body.phone-frame-mode #appBottomNav,
+html.phone-frame-mode #ownerBottomNav,
+body.phone-frame-mode #ownerBottomNav {
+  max-width: 28rem !important; /* 448px */
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+
+/* ضمان امتداد بنرات الهيدر والمحتوى بعرض الصفحة 100% في كافة الصفحات الكاملة */
+section.responsive-app-frame,
+#userProfileModal,
+#notificationsModal,
+#fullWhatsAppChatView,
+#holyBibleBrowserFullView,
+#katamarosBrowserFullView,
+#kholagyFullReaderView,
+#tasbehaFullReaderView,
+#agpeyaFullReaderView,
+#fractionsFullReaderView,
+#tomorrowReadingsFullView,
+#bibleStudyFullView,
+#dailyVisitationFullView,
+#churchForumFullView {
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+}
+
+section.responsive-app-frame > header,
+#userProfileModal > header,
+#notificationsModal > header,
+#mobileAppFrame > header,
+#churchForumFullView > header,
+#holyBibleBrowserFullView > header,
+#katamarosBrowserFullView > header,
+#kholagyFullReaderView > header,
+#tasbehaFullReaderView > header,
+#agpeyaFullReaderView > header,
+#fractionsFullReaderView > header {
+  width: 100% !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+}
+
+html.phone-frame-mode #mobileAppFrame,
+body.phone-frame-mode #mobileAppFrame,
+html.phone-frame-mode #churchOwnerPortalModal,
+body.phone-frame-mode #churchOwnerPortalModal,
+html.phone-frame-mode #superAdminPortalModal,
+body.phone-frame-mode #superAdminPortalModal {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+  border-left-width: 1px !important;
+  border-right-width: 1px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.phone-frame-mode #appBottomNav,
+body.phone-frame-mode #appBottomNav,
+html.phone-frame-mode #ownerBottomNav,
+body.phone-frame-mode #ownerBottomNav {
+  left: 0 !important;
+  right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* ========================================================================= */
+/* ضبط النوافذ المنبثقة لتكون بحجم مدمج ومتناسق وفي منتصف الشاشة بدون تداخل    */
+/* ========================================================================= */
+html.phone-frame-mode div.fixed.inset-0[id$="Modal"]:not(#churchOwnerPortalModal):not(#superAdminPortalModal):not(#churchSelectorModal),
+body.phone-frame-mode div.fixed.inset-0[id$="Modal"]:not(#churchOwnerPortalModal):not(#superAdminPortalModal):not(#churchSelectorModal) {
+  max-width: 28rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.75rem !important;
+  box-sizing: border-box !important;
+}
+
+/* النوافذ الخاصة بلوحة المالك فقط */
+#ownerScheduleModalContainer,
+#ownerMeetingModalContainer,
+#ownerClassModalContainer,
+#ownerSacramentModalContainer,
+#ownerBannerModalContainer {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  max-height: 90vh !important;
+  max-height: 90dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+#ownerAnalogClockModal {
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 12px !important;
+}
+#ownerAnalogClockModal > div {
+  margin: auto !important;
+  max-width: 20rem !important;
+  width: 90% !important;
+  border-radius: 1.5rem !important;
+}
+
+#ownerScheduleModalContainer > *,
+#ownerMeetingModalContainer > *,
+#ownerClassModalContainer > *,
+#ownerSacramentModalContainer > *,
+#ownerBannerModalContainer > * {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#ownerScheduleModalContainer .overflow-y-auto,
+#ownerMeetingModalContainer .overflow-y-auto,
+#ownerClassModalContainer .overflow-y-auto,
+#ownerSacramentModalContainer .overflow-y-auto,
+#ownerBannerModalContainer .overflow-y-auto {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+  padding-bottom: 2rem !important;
+}
+
+/* حماية كروت المعاينة الحية وشبكة الأزرار من كسر العرض في شاشات الموبايل */
+.timeline-card {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.grid-cols-2 > button {
+  min-width: 0 !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+
+/* شريط الأزرار والإجراءات السفلي يظل ثابتاً وظاهراً بوضوح كامل دون أي قص */
+#ownerScheduleModalContainer .border-t,
+#ownerMeetingModalContainer .border-t,
+#ownerClassModalContainer .border-t {
+  flex-shrink: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@keyframes mobileSheetSlideUp {
+  0% {
+    transform: translateY(100%);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+body.phone-frame-mode header #btnOpenDaySimulator,
+body.phone-frame-mode header #topRoleBadgeBtn {
+  display: none !important;
+}
+
+body.phone-frame-mode .church-service-list {
+  grid-template-columns: 1fr !important;
+}
+
+body.phone-frame-mode #meetingsCardsContainer,
+body.phone-frame-mode #classesCardsContainer,
+body.phone-frame-mode #ownerSacramentsCardsContainer,
+body.phone-frame-mode #ownerMeetingsStudioList,
+body.phone-frame-mode #ownerClassesStudioList,
+body.phone-frame-mode #ownerStandardServicesList,
+body.phone-frame-mode #ownerStandardChatsList,
+body.phone-frame-mode #ownerCustomChatsList {
+  grid-template-columns: 1fr !important;
+}
+
+body.phone-frame-mode #userSacramentsDynamicContainer .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+body.phone-frame-mode #sacramentsActiveContainer,
+body.phone-frame-mode #sacramentsArchivedContainer {
+  grid-template-columns: 1fr !important;
+}
+
+/* Safe Area Insets for iOS Home Indicator & Android Gestures */
+#appMainScrollArea {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+
+#ownerPortalScrollArea {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+
+#appBottomNav, #ownerBottomNav {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+
+
+.event-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.event-name {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.4;
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.event-time-txt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0284c7;
+  background: #f0f9ff;
+  border: 1px solid #e0f2fe;
+  padding: 3px 8px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.event-avatar-box {
+  width: 66px !important;
+  height: 66px !important;
+  max-width: 66px !important;
+  max-height: 66px !important;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 50%, #e0f2fe 100%);
+  border: 1.5px solid #bae6fd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.08);
+  padding: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-avatar-box:hover {
+  transform: scale(1.04);
+  box-shadow: 0 5px 14px rgba(2, 132, 199, 0.15);
+}
+
+.event-avatar-box img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 14px !important;
+  display: block !important;
+}
+
+.event-avatar-icon {
+  font-size: 1.9rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
+}
+
+.event-avatar-saint {
+  font-size: 0.63rem;
+  font-weight: 800;
+  color: #0284c7;
+  line-height: 1.1;
+  text-align: center;
+  margin-top: 3px;
+  max-width: 58px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-icon-col {
+  width: 18px;
+  min-width: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.event-topic-box {
+  background: linear-gradient(to right, rgba(240, 249, 255, 0.8), rgba(248, 250, 252, 0.9));
+  border: 1px solid #e0f2fe;
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 0.78rem;
+  color: #334155;
+  line-height: 1.5;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.event-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 0.78rem;
+  color: #475569;
+  margin-top: 3px;
+  margin-bottom: 8px;
+  padding-right: 4px;
+  padding-left: 4px;
+}
+
+.event-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+.app-empty-state {
+  grid-column: 1 / -1;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px dashed #bae6fd;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.app-empty-state-icon {
+  width: 3rem;
+  height: 3rem;
+  margin-inline: auto;
+  border: 1px solid #e0f2fe;
+  border-radius: 9999px;
+  background-color: #f0f9ff;
+  color: #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.app-empty-state p {
+  color: #64748b;
+}
+
+.church-service-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.625rem;
+}
+
+@media (min-width: 640px) {
+  .church-service-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .church-service-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* وضع راحة العين (Warm Eye Comfort / Sepia Mode) لجميع شاشات القراءة */
+.reader-sepia-mode {
+  background-color: #fbf0d9 !important;
+  color: #433422 !important;
+}
+.reader-sepia-mode .verse-text-content,
+.reader-sepia-mode p,
+.reader-sepia-mode span:not(.verse-num-badge) {
+  color: #433422 !important;
+}
+.reader-sepia-mode .verse-row:hover {
+  background-color: rgba(217, 119, 6, 0.08) !important;
+}
+
+.church-service-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.church-service-card:hover {
+  background-color: #f8fafc;
+  border-color: #bae6fd;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+}
+
+.church-service-card:active {
+  background-color: #f0f9ff;
+}
+
+/* Custom scrollbars */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.4); border-radius: 9999px; }
+
+    /* Celestial Patterns */
+    .celestial-pattern-light {
+      background-image: radial-gradient(rgba(2, 132, 199, 0.08) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+    .celestial-pattern-dark {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+
+    /* WhatsApp custom bubble styling */
+    .wa-bubble-in-light {
+      background-color: #ffffff;
+      border-radius: 10px 10px 10px 2px;
+      box-shadow: 0 1px 1.5px rgba(11, 20, 26, 0.13);
+      position: relative;
+    }
+    .wa-bubble-out-light {
+      background-color: #d9fdd3;
+      border-radius: 10px 10px 2px 10px;
+      box-shadow: 0 1px 1.5px rgba(11, 20, 26, 0.13);
+      position: relative;
+    }
+    .wa-msg-highlight {
+      animation: waHighlightPulse 2s ease-out;
+      border-radius: 12px;
+    }
+    @keyframes waHighlightPulse {
+      0% { background-color: rgba(0, 168, 132, 0.35); }
+      50% { background-color: rgba(0, 168, 132, 0.15); }
+      100% { background-color: transparent; }
+    }
+    .wa-bg-light {
+      background-color: #efeae2;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(7, 94, 84, 0.03) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(7, 94, 84, 0.03) 0%, transparent 20%),
+        radial-gradient(rgba(0, 0, 0, 0.04) 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 20px 20px;
+    }
+
+    /* Voice Note Waveform Bars */
+    .wave-bar {
+      width: 2.5px;
+      border-radius: 9999px;
+      background-color: #94a3b8;
+      transition: height 0.15s ease, background-color 0.15s ease;
+    }
+    .wave-bar.active {
+      background-color: #00a884;
+    }
+    .wave-bar.playing {
+      animation: wavePulse 0.6s infinite ease-in-out alternate;
+    }
+    @keyframes wavePulse {
+      0% { transform: scaleY(0.4); }
+      100% { transform: scaleY(1.3); }
+    }
+
+    /* Floating Reactions Bar */
+    .reaction-bar-popup {
+      animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.6) translateY(10px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* Audio Progress Track */
+    .audio-progress-bar {
+      height: 3px;
+      border-radius: 9999px;
+      background-color: #cbd5e1;
+      position: relative;
+    }
+    .audio-progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background-color: #00a884;
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+
+    /* Mobile Modal & Bottom Sheet Ergonomics */
+    body.modal-open {
+      overflow: hidden !important;
+    }
+    .mobile-sheet-handle {
+      width: 44px;
+      height: 4.5px;
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+      margin: -4px auto 10px auto;
+      transition: background-color 0.2s ease;
+    }
+    .mobile-sheet-handle:hover {
+      background-color: #94a3b8;
+    }
+
+    /* ========================================================================= */
+    /* أيقونة حجر الزاوية: الصليب النقي المنسق                                   */
+    /* ========================================================================= */
+    .icon-badge, .app-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.15);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      padding: 0;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .icon-badge:hover, .app-icon-btn:hover {
+      transform: scale(1.08);
+      border-color: #38bdf8;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+
+    .icon-badge svg, .app-icon-btn svg {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .icon-badge.icon-badge-sm, .app-icon-btn.icon-badge-sm {
+      width: 36px;
+      height: 36px;
+    }
+    .icon-badge.icon-badge-sm svg, .app-icon-btn.icon-badge-sm svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .icon-badge.icon-badge-lg, .app-icon-btn.icon-badge-lg {
+      width: 48px;
+      height: 48px;
+    }
+    .icon-badge.icon-badge-lg svg, .app-icon-btn.icon-badge-lg svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    /* Primary Home Tab elevated circular button styling in user & owner navs */
+    #navTab-home, #ownerNavTab-home {
+      width: 48px !important;
+      height: 48px !important;
+      min-width: 48px !important;
+      min-height: 48px !important;
+      border-radius: 9999px !important;
+    }
+    #navTab-home svg, #ownerNavTab-home svg {
+      width: 32px !important;
+      height: 32px !important;
+      max-width: 32px !important;
+      max-height: 32px !important;
+    }
+
+    /* Unified Circular Top Bar Buttons (40px with uniform border, shadow, hover and active states) */
+    .app-topbar-action-btn {
+      width: 40px !important;
+      height: 40px !important;
+      min-width: 40px !important;
+      min-height: 40px !important;
+      border-radius: 9999px !important;
+      border: 1.5px solid #bae6fd !important;
+      display: inline-flex;
+      align-items: center !important;
+      justify-content: center !important;
+      box-shadow: 0 1px 3px rgba(2, 132, 199, 0.08) !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      cursor: pointer !important;
+      flex-shrink: 0 !important;
+      position: relative !important;
+      overflow: hidden;
+    }
+
+    .app-topbar-action-btn.hidden,
+    .hidden.app-topbar-action-btn,
+    .app-topbar-action-btn[hidden] {
+      display: none !important;
+    }
+
+    .app-topbar-action-btn:hover {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 0 2px #38bdf8, 0 4px 12px rgba(2, 132, 199, 0.18) !important;
+      transform: translateY(-1px);
+    }
+
+    .app-topbar-action-btn:active {
+      transform: scale(0.94) !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 0 0 2px #0284c7 !important;
+    }
+
+        /* Clean, precise horizontal scroll containment for all strips (ensures last card visible without clipping and without trailing dead space) */
+    .days-strip, .chips-slider, #ownerSacramentsFilterChips {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+      -webkit-overflow-scrolling: touch !important;
+      scroll-behavior: smooth;
+      gap: 8px !important;
+      padding: 4px 6px 10px 6px !important;
+      box-sizing: border-box !important;
+    }
+    .days-strip::-webkit-scrollbar,
+    .chips-slider::-webkit-scrollbar,
+    #ownerSacramentsFilterChips::-webkit-scrollbar {
+      display: none !important;
+    }
+    .days-strip > .day-item {
+      flex-shrink: 0 !important;
+    }
+
+    /* Clean, precise horizontal scroll containment for chips sliders */
+    .chips-slider, #ownerSacramentsFilterChips, #forumCategoryChips, #katamarosSectionTabs, #kholagySectionTabs, #tasbehaSectionTabs, #fractionsCategoryTabs, #meetingsAgeChips, #classesAgeChips, #ownerAnalyticsDropdownFiltersBar, #ownerAnalyticsSelectionBar, #ownerAnalyticsActiveTagsContainer {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+      -webkit-overflow-scrolling: touch !important;
+      scroll-behavior: smooth;
+      gap: 10px !important;
+      padding: 6px 8px 12px 8px !important;
+      box-sizing: border-box !important;
+    }
+    .chips-slider::-webkit-scrollbar,
+    #ownerSacramentsFilterChips::-webkit-scrollbar,
+    #forumCategoryChips::-webkit-scrollbar,
+    #katamarosSectionTabs::-webkit-scrollbar,
+    #kholagySectionTabs::-webkit-scrollbar,
+    #tasbehaSectionTabs::-webkit-scrollbar,
+    #fractionsCategoryTabs::-webkit-scrollbar,
+    #meetingsAgeChips::-webkit-scrollbar,
+    #classesAgeChips::-webkit-scrollbar,
+    #ownerAnalyticsDropdownFiltersBar::-webkit-scrollbar,
+    #ownerAnalyticsSelectionBar::-webkit-scrollbar,
+    #ownerAnalyticsActiveTagsContainer::-webkit-scrollbar {
+      display: none !important;
+    }
+    .chips-slider > *,
+    #ownerSacramentsFilterChips > *,
+    #forumCategoryChips > *,
+    #katamarosSectionTabs > *,
+    #kholagySectionTabs > *,
+    #tasbehaSectionTabs > *,
+    #fractionsCategoryTabs > *,
+    #meetingsAgeChips > *,
+    #classesAgeChips > *,
+    #ownerAnalyticsDropdownFiltersBar > *,
+    #ownerAnalyticsSelectionBar > *,
+    #ownerAnalyticsActiveTagsContainer > *,
+    .filter-chip,
+    .chip {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+    }
+    .chip {
+      padding: 8px 16px !important;
+      border-radius: 9999px !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      transition: all 0.2s ease !important;
+    }
+    .chips-slider > *:last-child,
+    #ownerSacramentsFilterChips > *:last-child,
+    #forumCategoryChips > *:last-child,
+    #katamarosSectionTabs > *:last-child,
+    #kholagySectionTabs > *:last-child,
+    #tasbehaSectionTabs > *:last-child,
+    #fractionsCategoryTabs > *:last-child,
+    #meetingsAgeChips > *:last-child,
+    #classesAgeChips > *:last-child,
+    #ownerAnalyticsDropdownFiltersBar > *:last-child,
+    #ownerAnalyticsSelectionBar > *:last-child,
+    #ownerAnalyticsActiveTagsContainer > *:last-child {
+      margin-inline-end: 8px !important;
+    }
+    .chips-slider > *:first-child,
+    #ownerSacramentsFilterChips > *:first-child,
+    #forumCategoryChips > *:first-child,
+    #katamarosSectionTabs > *:first-child,
+    #kholagySectionTabs > *:first-child,
+    #tasbehaSectionTabs > *:first-child,
+    #fractionsCategoryTabs > *:first-child,
+    #meetingsAgeChips > *:first-child,
+    #classesAgeChips > *:first-child,
+    #ownerAnalyticsDropdownFiltersBar > *:first-child,
+    #ownerAnalyticsSelectionBar > *:first-child,
+    #ownerAnalyticsActiveTagsContainer > *:first-child {
+      margin-inline-start: 4px !important;
+    }
+    .chips-slider::after,
+    #ownerSacramentsFilterChips::after,
+    #forumCategoryChips::after,
+    #katamarosSectionTabs::after,
+    #kholagySectionTabs::after,
+    #tasbehaSectionTabs::after,
+    #fractionsCategoryTabs::after,
+    #meetingsAgeChips::after,
+    #classesAgeChips::after,
+    #ownerAnalyticsDropdownFiltersBar::after,
+    #ownerAnalyticsSelectionBar::after,
+    #ownerAnalyticsActiveTagsContainer::after {
+      content: '' !important;
+      flex: 0 0 10px !important;
+      width: 10px !important;
+      height: 1px !important;
+      display: block !important;
+    }
+
+    .day-delete-btn {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.18s ease;
+      opacity: 0.85;
+      padding: 0;
+    }
+
+    .day-item:hover .day-delete-btn {
+      opacity: 1;
+      transform: scale(1.1);
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+      box-shadow: 0 2px 5px rgba(239, 68, 68, 0.35);
+    }
+
+    .day-item.active .day-delete-btn {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.5);
+      opacity: 0.9;
+    }
+
+    .day-item.active .day-delete-btn:hover {
+      background: #ffffff;
+      color: #ef4444;
+      border-color: #ffffff;
+      opacity: 1;
+      transform: scale(1.1);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Universal Chip Styling for Filters across all tabs and Owner Portal */
+    .chip, .level-chip, .owner-class-day-chip, .owner-meeting-day-chip, .owner-sched-cat-chip {
+      padding: 6px 13px !important;
+      border-radius: 9999px !important;
+      font-size: 0.75rem !important;
+      font-weight: 700 !important;
+      white-space: nowrap !important;
+      cursor: pointer !important;
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s ease !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 5px !important;
+      user-select: none !important;
+      flex-shrink: 0 !important;
+    }
+    .chip:hover, .level-chip:hover, .owner-class-day-chip:hover, .owner-meeting-day-chip:hover, .owner-sched-cat-chip:hover {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .chip.active, .level-chip.active, .owner-class-day-chip.active, .owner-meeting-day-chip.active, .owner-sched-cat-chip.active {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25) !important;
+    }
+
+    /* Universal Filter Chips Icons Rule:
+       Every filter icon across the app is solid black (#0f172a) when inactive,
+       and turns pure white (#ffffff) when clicked / active */
+    .chip i, .chip svg,
+    .category-chip i, .category-chip svg,
+    .owner-sched-cat-chip i, .owner-sched-cat-chip svg,
+    .filter-chip i, .filter-chip svg,
+    .level-chip i, .level-chip svg,
+    .owner-class-day-chip i, .owner-class-day-chip svg,
+    .owner-meeting-day-chip i, .owner-meeting-day-chip svg {
+      color: #0f172a !important;
+      fill: #0f172a !important;
+      transition: color 0.15s ease, fill 0.15s ease !important;
+    }
+
+    .chip.active i, .chip.active svg,
+    .category-chip.active i, .category-chip.active svg,
+    .owner-sched-cat-chip.active i, .owner-sched-cat-chip.active svg,
+    .filter-chip.active i, .filter-chip.active svg,
+    .level-chip.active i, .level-chip.active svg,
+    .owner-class-day-chip.active i, .owner-class-day-chip.active svg,
+    .owner-meeting-day-chip.active i, .owner-meeting-day-chip.active svg {
+      color: #ffffff !important;
+      fill: #ffffff !important;
+    }
+
+    .owner-sched-cat-chip.active {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25) !important;
+    }
+
+    /* Universal Badge inside Chips (e.g. حصصي, اجتماعاتي) */
+    .chip .chip-count-badge {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-width: 18px !important;
+      height: 18px !important;
+      padding: 0 5px !important;
+      border-radius: 9999px !important;
+      font-size: 0.68rem !important;
+      font-weight: 800 !important;
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      transition: all 0.2s ease !important;
+      line-height: 1 !important;
+      margin-inline-start: 4px !important;
+    }
+
+    .chip.active .chip-count-badge {
+      background: #ffffff !important;
+      color: #0284c7 !important;
+      border-color: #ffffff !important;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    /* ========================================================================= */
+    /* OFFICIAL COPTIC SCHEDULE & TABLE PDF PRINT STYLES (#8c2a2a Burgundy)     */
+    /* ========================================================================= */
+    .schedule-pdf-container {
+      width: 100%;
+      direction: rtl;
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      color: #222;
+      background-color: #fff;
+    }
+
+    .schedule-pdf-container .page-wrapper,
+    #copticPrintableScheduleArea .page-wrapper {
+      width: 100%;
+      max-width: 190mm;
+      min-width: 680px;
+      margin: 0 auto;
+      border: 2px solid #8c2a2a;
+      border-radius: 8px;
+      padding: 18px 16px;
+      position: relative;
+      background-color: #fff;
+      box-sizing: border-box;
+    }
+
+    .schedule-pdf-container .watermark,
+    #copticPrintableScheduleArea .watermark {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px;
+      height: 410px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .schedule-pdf-container .watermark svg,
+    #copticPrintableScheduleArea .watermark svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .schedule-pdf-container .page-content,
+    #copticPrintableScheduleArea .page-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .schedule-pdf-container .church-header-block,
+    #copticPrintableScheduleArea .church-header-block {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #8c2a2a;
+      margin-bottom: 16px;
+    }
+
+    .schedule-pdf-container .church-header-block h2,
+    #copticPrintableScheduleArea .church-header-block h2 {
+      font-size: 21px;
+      color: #8c2a2a;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .schedule-pdf-container .church-header-block p,
+    #copticPrintableScheduleArea .church-header-block p {
+      font-size: 13.5px;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .schedule-pdf-container .meta-bar-grid,
+    #copticPrintableScheduleArea .meta-bar-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(250, 248, 248, 0.7);
+      border: 1.5px solid #ebdada;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      gap: 12px;
+    }
+
+    .schedule-pdf-container .header-side-box,
+    #copticPrintableScheduleArea .header-side-box {
+      font-size: 12.5px;
+      line-height: 2;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .schedule-pdf-container .header-right,
+    #copticPrintableScheduleArea .header-right {
+      text-align: right;
+    }
+
+    .schedule-pdf-container .header-left,
+    #copticPrintableScheduleArea .header-left {
+      text-align: right;
+      direction: rtl;
+    }
+
+    .schedule-pdf-container .meta-item,
+    #copticPrintableScheduleArea .meta-item {
+      white-space: nowrap;
+    }
+
+    .schedule-pdf-container .meta-label,
+    #copticPrintableScheduleArea .meta-label {
+      font-weight: 700;
+      color: #8c2a2a;
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+
+    .schedule-pdf-container .meta-value,
+    #copticPrintableScheduleArea .meta-value {
+      font-weight: 600;
+      color: #1a202c;
+      white-space: nowrap;
+    }
+
+    .schedule-pdf-container .title-center-block,
+    #copticPrintableScheduleArea .title-center-block {
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .schedule-pdf-container .title-center-block h1,
+    #copticPrintableScheduleArea .title-center-block h1 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #8c2a2a;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid #dcbaba;
+      padding: 10px 22px;
+      border-radius: 25px;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(140, 42, 42, 0.05);
+    }
+
+    .schedule-pdf-container table,
+    #copticPrintableScheduleArea table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 22px;
+      font-size: 12.5px;
+    }
+
+    .schedule-pdf-container th,
+    #copticPrintableScheduleArea th {
+      background-color: #8c2a2a;
+      color: #fff;
+      font-weight: 700;
+      padding: 11px 8px;
+      text-align: center;
+      border: 1px solid #752222;
+      white-space: nowrap;
+    }
+
+    .schedule-pdf-container td,
+    #copticPrintableScheduleArea td {
+      padding: 12px 8px;
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      line-height: 1.55;
+      text-align: center;
+      vertical-align: middle;
+      background-color: transparent;
+    }
+
+    .schedule-pdf-container tr:nth-child(even) td,
+    #copticPrintableScheduleArea tr:nth-child(even) td {
+      background-color: rgba(250, 251, 252, 0.45);
+    }
+
+    .schedule-pdf-container .time-col,
+    #copticPrintableScheduleArea .time-col {
+      font-weight: 800;
+      color: #8c2a2a;
+      white-space: nowrap;
+      width: 85px;
+    }
+
+    .schedule-pdf-container .type-badge,
+    #copticPrintableScheduleArea .type-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      background-color: rgba(237, 242, 247, 0.9);
+      color: #4a5568;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .schedule-pdf-container .divider,
+    #copticPrintableScheduleArea .divider {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(to left, transparent, #cbd5e1, transparent);
+      margin: 18px 0 26px 0;
+    }
+
+    .schedule-pdf-container .signatures,
+    #copticPrintableScheduleArea .signatures {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 15px;
+      padding: 0 15px;
+    }
+
+    .schedule-pdf-container .sign-box,
+    #copticPrintableScheduleArea .sign-box {
+      text-align: center;
+      width: 180px;
+    }
+
+    .schedule-pdf-container .sign-title,
+    #copticPrintableScheduleArea .sign-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #2d3748;
+      white-space: nowrap;
+    }
+
+    .schedule-pdf-container .sign-space,
+    #copticPrintableScheduleArea .sign-space {
+      height: 55px;
+    }
+
+    .schedule-pdf-container .stamp-placeholder,
+    #copticPrintableScheduleArea .stamp-placeholder {
+      width: 95px;
+      height: 95px;
+      border: 2px dashed #a0aec0;
+      border-radius: 50%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #4a5568;
+      font-weight: 700;
+      background: rgba(250, 250, 250, 0.75);
+    }
+
+    .schedule-pdf-container .stamp-placeholder small,
+    #copticPrintableScheduleArea .stamp-placeholder small {
+      font-size: 10px;
+      color: #718096;
+      font-weight: 500;
+    }
+
+    /* حاوية المستند: تفعيل ميزة السحب الأفقي للمستند بالكامل مع الحفاظ التام على التصميم الأصلي */
+    #copticPrintableScheduleArea {
+      width: 100%;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    .schedule-table-wrap {
+      width: 100%;
+      overflow: visible;
+      margin-bottom: 22px;
+    }
+
+    /* Print Styles for Official Coptic PDF & Physical Printing */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      html, body {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        direction: rtl !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Hide mobile app frame and everything by default */
+      #mobileAppFrame {
+        display: none !important;
+        visibility: hidden !important;
+      }
+
+      body * {
+        visibility: hidden !important;
+      }
+
+      /* Closed modals must never appear on print */
+      #copticPdfPrintModal.hidden,
+      #copticDaySchedulePdfModal.hidden,
+      .hidden {
+        display: none !important;
+        visibility: hidden !important;
+      }
+
+      /* Explicitly allow the active printable modal and all its descendants */
+      #copticPdfPrintModal:not(.hidden),
+      #copticPdfPrintModal:not(.hidden) *,
+      #copticDaySchedulePdfModal:not(.hidden),
+      #copticDaySchedulePdfModal:not(.hidden) * {
+        visibility: visible !important;
+      }
+
+      /* Position the active modal at the top of the print page */
+      #copticPdfPrintModal:not(.hidden),
+      #copticDaySchedulePdfModal:not(.hidden) {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 100% !important;
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+        z-index: 999999 !important;
+      }
+
+      /* Remove modal dialog wrapper constraints for full-page printing */
+      #copticPdfPrintModal > div,
+      #copticDaySchedulePdfModal > div {
+        max-height: none !important;
+        height: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        background: transparent !important;
+        border-radius: 0 !important;
+      }
+
+      /* Hide interactive buttons and headers marked with print:hidden */
+      #copticPdfPrintModal .print\:hidden,
+      #copticPdfPrintModal [class*="print:hidden"],
+      #copticDaySchedulePdfModal .print\:hidden,
+      #copticDaySchedulePdfModal [class*="print:hidden"],
+      .print-hidden,
+      .print\:hidden {
+        display: none !important;
+      }
+
+      /* Printable document sheets (Sacraments) */
+      #copticPrintableDocumentArea {
+        border: 3px double #0f172a !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 20px !important;
+        margin: 0 auto !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #copticPrintableDocumentArea table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #copticPrintableDocumentArea thead tr {
+        background-color: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #copticPrintableDocumentArea thead th {
+        color: #ffffff !important;
+        background-color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Printable schedule sheet (Official Coptic Church Layout) */
+      #copticPrintableScheduleArea {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+        background: #ffffff !important;
+        color: #222 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #copticPrintableScheduleArea .page-wrapper {
+        border: 2px solid #8c2a2a !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        padding: 18px 16px !important;
+        background-color: #fff !important;
+        box-sizing: border-box !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        overflow: visible !important;
+      }
+
+      #copticPrintableScheduleArea .watermark {
+        width: 330px !important;
+        height: 430px !important;
+      }
+
+      #copticPrintableScheduleArea .church-header-block h2 {
+        font-size: 21px !important;
+      }
+
+      #copticPrintableScheduleArea .church-header-block p {
+        font-size: 13.5px !important;
+      }
+
+      #copticPrintableScheduleArea .meta-bar-grid {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 14px 18px !important;
+        margin-bottom: 22px !important;
+        gap: 12px !important;
+      }
+
+      #copticPrintableScheduleArea .title-center-block {
+        order: 0 !important;
+        width: auto !important;
+      }
+
+      #copticPrintableScheduleArea .title-center-block h1 {
+        font-size: 15.5px !important;
+        padding: 10px 22px !important;
+        border-radius: 25px !important;
+        white-space: nowrap !important;
+      }
+
+      #copticPrintableScheduleArea .header-side-box {
+        font-size: 12.5px !important;
+        line-height: 2 !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+
+      #copticPrintableScheduleArea .meta-item {
+        white-space: nowrap !important;
+      }
+
+      #copticPrintableScheduleArea .meta-label,
+      #copticPrintableScheduleArea .meta-value {
+        font-size: 12.5px !important;
+        white-space: nowrap !important;
+      }
+
+      #copticPrintableScheduleArea .schedule-table-wrap {
+        overflow: visible !important;
+        border: none !important;
+        margin-bottom: 22px !important;
+      }
+
+      #copticPrintableScheduleArea table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin-bottom: 22px !important;
+        font-size: 12.5px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #copticPrintableScheduleArea th {
+        background-color: #8c2a2a !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        padding: 11px 8px !important;
+        text-align: center !important;
+        border: 1px solid #752222 !important;
+        white-space: nowrap !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #copticPrintableScheduleArea td {
+        padding: 12px 8px !important;
+        border: 1px solid rgba(226, 232, 240, 0.85) !important;
+        line-height: 1.55 !important;
+        text-align: center !important;
+        vertical-align: middle !important;
+        background-color: transparent !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #copticPrintableScheduleArea tr:nth-child(even) td {
+        background-color: rgba(250, 251, 252, 0.45) !important;
+      }
+
+      #copticPrintableScheduleArea .time-col {
+        font-weight: 800 !important;
+        color: #8c2a2a !important;
+        white-space: nowrap !important;
+        width: 85px !important;
+      }
+
+      #copticPrintableScheduleArea .type-badge {
+        display: inline-block !important;
+        padding: 3px 10px !important;
+        border-radius: 12px !important;
+        font-size: 11px !important;
+        background-color: rgba(237, 242, 247, 0.9) !important;
+        color: #4a5568 !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+      }
+
+      #copticPrintableScheduleArea .divider {
+        border: 0 !important;
+        height: 1px !important;
+        background: linear-gradient(to left, transparent, #cbd5e1, transparent) !important;
+        margin: 18px 0 26px 0 !important;
+      }
+
+      #copticPrintableScheduleArea .signatures {
+        display: flex !important;
+        justify-content: space-around !important;
+        align-items: center !important;
+        margin-top: 15px !important;
+        padding: 0 15px !important;
+      }
+
+      #copticPrintableScheduleArea .sign-box {
+        text-align: center !important;
+        width: 180px !important;
+      }
+
+      #copticPrintableScheduleArea .sign-title {
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        margin-bottom: 8px !important;
+        color: #2d3748 !important;
+        white-space: nowrap !important;
+      }
+
+      #copticPrintableScheduleArea .sign-space {
+        height: 55px !important;
+      }
+
+      #copticPrintableScheduleArea .stamp-placeholder {
+        width: 95px !important;
+        height: 95px !important;
+        border: 2px dashed #a0aec0 !important;
+        border-radius: 50% !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 11px !important;
+        color: #4a5568 !important;
+        font-weight: 700 !important;
+        background: rgba(250, 250, 250, 0.75) !important;
+      }
+    }
+
+    /* ========================================================================= */
+    /* PREMIUM RTL-COMPLIANT TOGGLE SWITCH STYLES                               */
+    /* ========================================================================= */
+    .coptic-toggle-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .coptic-toggle-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+    .coptic-toggle-track {
+      width: 44px;
+      height: 24px;
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+      position: relative;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .coptic-toggle-knob {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 20px;
+      height: 20px;
+      background-color: #ffffff;
+      border-radius: 9999px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .coptic-toggle-input:checked + .coptic-toggle-track {
+      background-color: #0284c7;
+    }
+    .coptic-toggle-input:checked + .coptic-toggle-track .coptic-toggle-knob {
+      transform: translateX(-20px);
+    }
+
+    /* Small Variant for custom chats */
+    .coptic-toggle-track-sm {
+      width: 36px;
+      height: 20px;
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+      position: relative;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .coptic-toggle-knob-sm {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      background-color: #ffffff;
+      border-radius: 9999px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .coptic-toggle-input:checked + .coptic-toggle-track-sm {
+      background-color: #0284c7;
+    }
+    .coptic-toggle-input:checked + .coptic-toggle-track-sm .coptic-toggle-knob-sm {
+      transform: translateX(-16px);
+    }
+
+    /* منع وإخفاء أيقونة كشف كلمة المرور الافتراضية من المتصفح في حقل تأكيد كلمة المرور */
+    .no-reveal-password::-ms-reveal,
+    .no-reveal-password::-ms-clear,
+    #initialRegPasswordConfirmInput::-ms-reveal,
+    #initialRegPasswordConfirmInput::-ms-clear,
+    #authRegPasswordConfirmInput::-ms-reveal,
+    #authRegPasswordConfirmInput::-ms-clear {
+      display: none !important;
+    }
+
+
+
+
+/* FILE: home.css */
+/* ========================================================================= */
+
+/* TIMELINE & SCHEDULE STYLES (مطابقة تماماً لنموذج التايم لاين والأيام)       */
+
+/* ========================================================================= */
+
+.timeline {
+
+  position: relative;
+
+  padding-right: 24px;
+
+}
+
+
+
+.timeline::before {
+
+  content: '';
+
+  position: absolute;
+
+  right: 7px;
+
+  top: 14px;
+
+  bottom: 16px;
+
+  width: 2px;
+
+  background: #cbd5e1;
+
+}
+
+
+
+.timeline-event {
+
+  position: relative;
+
+  margin-bottom: 16px;
+
+}
+
+
+
+.timeline-event:last-child {
+
+  margin-bottom: 0 !important;
+
+}
+
+
+
+.timeline-dot {
+
+  position: absolute;
+
+  right: -24px;
+
+  top: 14px;
+
+  width: 16px;
+
+  height: 16px;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  border: 4px solid #0284c7;
+
+  z-index: 2;
+
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+
+}
+
+
+
+.timeline-dot.gold, .timeline-dot.liturgy { border-color: #f59e0b; }
+
+.timeline-dot.blue, .timeline-dot.meeting { border-color: #0284c7; }
+
+.timeline-dot.purple, .timeline-dot.class { border-color: #9333ea; }
+
+.timeline-dot.teal, .timeline-dot.vespers { border-color: #059669; }
+
+.timeline-dot.indigo, .timeline-dot.tasbeha { border-color: #4f46e5; }
+
+.timeline-dot.slate, .timeline-dot.none { border-color: #64748b; }
+
+
+
+.timeline-card {
+
+  background: #fff;
+
+  border-radius: 18px;
+
+  padding: 14px 16px;
+
+  border: 2px solid #e2e8f0;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+}
+
+
+
+.timeline-card:hover {
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.08);
+
+}
+
+
+
+.event-top {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  margin-bottom: 8px;
+
+}
+
+
+
+.event-badge {
+
+  font-size: 0.72rem;
+
+  font-weight: 700;
+
+  padding: 2px 8px;
+
+  border-radius: 6px;
+
+}
+
+.badge-gold { background: #fef3c7; color: #b45309; }
+
+.badge-blue { background: #e0f2fe; color: #0369a1; }
+
+.badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+.badge-teal { background: #ccfbf1; color: #0f766e; }
+
+
+
+.event-time-txt {
+
+  font-size: 0.78rem;
+
+  font-weight: 700;
+
+  color: #0284c7;
+
+  background: #f0f9ff;
+
+  border: 1px solid #e0f2fe;
+
+  padding: 3px 8px;
+
+  border-radius: 8px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 4px;
+
+  white-space: nowrap;
+
+  flex-shrink: 0;
+
+}
+
+
+
+.event-name {
+
+  font-size: 1.02rem;
+
+  font-weight: 800;
+
+  color: #0f172a;
+
+  line-height: 1.4;
+
+  margin-bottom: 0;
+
+  flex: 1;
+
+}
+
+
+
+/* صورة وأيقونة الكارت الأكبر حجماً ووضوحاً */
+
+.event-avatar-box {
+
+  width: 66px;
+
+  height: 66px;
+
+  border-radius: 18px;
+
+  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 50%, #e0f2fe 100%);
+
+  border: 1.5px solid #bae6fd;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.08);
+
+  padding: 4px;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  position: relative;
+
+  overflow: hidden;
+
+}
+
+
+
+.event-avatar-box:hover {
+
+  transform: scale(1.04);
+
+  box-shadow: 0 5px 14px rgba(2, 132, 199, 0.15);
+
+}
+
+
+
+.event-avatar-icon {
+
+  font-size: 1.9rem;
+
+  line-height: 1;
+
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
+
+}
+
+
+
+.event-avatar-saint {
+
+  font-size: 0.63rem;
+
+  font-weight: 800;
+
+  color: #0284c7;
+
+  line-height: 1.1;
+
+  text-align: center;
+
+  margin-top: 3px;
+
+  max-width: 58px;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+}
+
+
+
+/* محاذاة أيقونات تفاصيل الكارت (لوجو الصليب تحت لوجو الكتاب رأساً برأس) */
+
+.event-icon-col {
+
+  width: 18px;
+
+  min-width: 18px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  flex-shrink: 0;
+
+  line-height: 1;
+
+}
+
+
+
+.event-topic-box {
+
+  background: linear-gradient(to right, rgba(240, 249, 255, 0.8), rgba(248, 250, 252, 0.9));
+
+  border: 1px solid #e0f2fe;
+
+  border-radius: 12px;
+
+  padding: 8px 11px;
+
+  font-size: 0.78rem;
+
+  color: #334155;
+
+  line-height: 1.5;
+
+  margin-top: 6px;
+
+  margin-bottom: 6px;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 7px;
+
+}
+
+
+
+.event-meta-row {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 6px 14px;
+
+  font-size: 0.78rem;
+
+  color: #475569;
+
+  margin-top: 3px;
+
+  margin-bottom: 8px;
+
+  padding-right: 12px;
+
+  padding-left: 12px;
+
+}
+
+
+
+.event-meta-item {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+}
+
+
+
+.event-actions-bar {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-top: 10px;
+
+  padding-top: 8px;
+
+  border-top: 1px dashed #e2e8f0;
+
+  gap: 8px;
+
+}
+
+
+
+.btn-schedule-reminder {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  background: #f0f9ff;
+
+  color: #0284c7;
+
+  border: 1px solid #bae6fd;
+
+  border-radius: 10px;
+
+  padding: 5px 12px;
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s;
+
+  user-select: none;
+
+}
+
+.btn-schedule-reminder:hover {
+
+  background: #e0f2fe;
+
+  color: #0369a1;
+
+}
+
+.btn-schedule-reminder.reminded {
+
+  background: #ecfdf5;
+
+  color: #059669;
+
+  border-color: #a7f3d0;
+
+}
+
+
+
+.btn-schedule-group {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  background: #0284c7;
+
+  color: #ffffff;
+
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 5px 14px;
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s;
+
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+
+  user-select: none;
+
+}
+
+.btn-schedule-group:hover {
+
+  background: #0369a1;
+
+}
+
+
+
+.badge-joined-tag {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 4px;
+
+  background: #ecfdf5;
+
+  color: #059669;
+
+  border: 1px solid #a7f3d0;
+
+  border-radius: 8px;
+
+  padding: 3px 8px;
+
+  font-size: 0.72rem;
+
+  font-weight: 700;
+
+}
+
+
+
+/* شريط الأيام التفاعلي (7 أيام تبدأ من الأحد إلى السبت مع تمرير أفقي سلس) */
+
+.days-strip {
+
+  display: flex;
+
+  margin-bottom: 8px;
+
+  gap: 8px;
+
+  overflow-x: auto;
+
+  scrollbar-width: none;
+
+  padding: 4px 6px 10px 6px;
+
+  -webkit-overflow-scrolling: touch;
+
+}
+
+.days-strip::-webkit-scrollbar { display: none; }
+
+
+
+.day-item {
+
+  position: relative;
+
+  flex: 0 0 auto !important;
+
+  min-width: 72px;
+
+  padding: 11px 10px;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  text-align: center;
+
+  border: 1px solid #e2e8f0;
+
+  cursor: pointer;
+
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  user-select: none;
+
+  box-shadow: none !important;
+
+}
+
+
+
+.day-item:hover {
+
+  border-color: #93c5fd;
+
+  transform: translateY(-2px);
+
+  box-shadow: none !important;
+
+}
+
+
+
+.day-item .day-name,
+
+.day-item span {
+
+  display: block;
+
+  font-size: 0.78rem;
+
+  color: #64748b;
+
+  font-weight: 700;
+
+  line-height: 1.2;
+
+}
+
+
+
+.day-item .day-num,
+
+.day-item strong {
+
+  display: block;
+
+  font-size: 1.3rem;
+
+  color: #0f172a;
+
+  margin-top: 5px;
+
+  font-weight: 800;
+
+  line-height: 1.1;
+
+}
+
+
+
+/* حالة التحديد العادية (عند الضغط على أي يوم) */
+
+.day-item.active {
+
+  background: #0284c7;
+
+  border-color: #0284c7;
+
+  box-shadow: none !important;
+
+  transform: translateY(-2px);
+
+}
+
+.day-item.active span,
+
+.day-item.active strong {
+
+  color: #ffffff;
+
+}
+
+
+
+/* زر حذف اليوم (لحساب المالك فقط - علامة خطأ ✕ بسيطة) */
+
+.day-delete-btn {
+
+  position: absolute;
+
+  top: 3px;
+
+  left: 3px;
+
+  width: 15px;
+
+  height: 15px;
+
+  border-radius: 50%;
+
+  background: rgba(239, 68, 68, 0.1);
+
+  color: #ef4444;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  line-height: 1;
+
+  border: 1px solid rgba(239, 68, 68, 0.25);
+
+  cursor: pointer;
+
+  z-index: 10;
+
+  transition: all 0.18s ease;
+
+  opacity: 0.85;
+
+  padding: 0;
+
+}
+
+
+
+.day-item:hover .day-delete-btn {
+
+  opacity: 1;
+
+  transform: scale(1.1);
+
+  background: #ef4444;
+
+  color: #ffffff;
+
+  border-color: #ef4444;
+
+  box-shadow: 0 2px 5px rgba(239, 68, 68, 0.35);
+
+}
+
+
+
+.day-item.active .day-delete-btn {
+
+  background: rgba(255, 255, 255, 0.25);
+
+  color: #ffffff;
+
+  border-color: rgba(255, 255, 255, 0.5);
+
+  opacity: 0.9;
+
+}
+
+
+
+.day-item.active .day-delete-btn:hover {
+
+  background: #ffffff;
+
+  color: #ef4444;
+
+  border-color: #ffffff;
+
+  opacity: 1;
+
+  transform: scale(1.1);
+
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+}
+
+
+
+
+
+/* ========================================================================= */
+
+/* MODERN SPIRITUAL BANNER & MEDIA SLIDER (FULL BLEED COVER & AMBIENT MODES) */
+
+/* ========================================================================= */
+
+.modern-banner {
+
+  background: #000000;
+
+  border-radius: 1rem;
+
+  padding: 0 !important;
+
+  color: #ffffff;
+
+  position: relative;
+
+  overflow: hidden;
+
+  aspect-ratio: 21 / 9;
+
+  min-height: 185px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  cursor: grab;
+
+  user-select: none;
+
+  touch-action: pan-y;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+
+}
+
+
+
+@media (min-width: 640px) {
+
+  .modern-banner {
+
+    aspect-ratio: 16 / 7;
+
+    min-height: 220px;
+
+  }
+
+}
+
+
+
+.modern-banner:hover {
+
+  border-color: rgba(255, 255, 255, 0.25);
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+
+}
+
+
+
+.modern-banner:active {
+
+  cursor: grabbing;
+
+  transform: scale(0.995);
+
+}
+
+
+
+/* Ensure all media elements fill the container completely */
+
+.modern-banner img,
+
+.modern-banner video {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+}
+
+
+
+/* Watermarks */
+
+.banner-watermark {
+
+  position: absolute;
+
+  top: -24px;
+
+  left: 12px;
+
+  font-size: 130px;
+
+  color: rgba(255, 255, 255, 0.05);
+
+  font-family: Georgia, serif;
+
+  line-height: 1;
+
+  pointer-events: none;
+
+  user-select: none;
+
+  z-index: 2;
+
+}
+
+
+
+.banner-top {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  position: relative;
+
+  z-index: 2;
+
+  margin-bottom: 4px;
+
+}
+
+
+
+.verse-badge {
+
+  background: rgba(255, 255, 255, 0.14);
+
+  backdrop-filter: blur(8px);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  padding: 3px 10px;
+
+  border-radius: 99px;
+
+  font-size: 0.7rem;
+
+  color: #bae6fd;
+
+  font-weight: 700;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+}
+
+
+
+.verse-badge-gold {
+
+  color: #fef08a;
+
+  border-color: rgba(254, 240, 138, 0.4);
+
+  background: rgba(250, 204, 21, 0.18);
+
+}
+
+
+
+.verse-badge-emerald {
+
+  color: #a7f3d0;
+
+  border-color: rgba(167, 243, 208, 0.4);
+
+  background: rgba(52, 211, 153, 0.18);
+
+}
+
+
+
+.banner-action-btn {
+
+  background: rgba(15, 23, 42, 0.72);
+
+  backdrop-filter: blur(10px);
+
+  -webkit-backdrop-filter: blur(10px);
+
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+
+  color: #ffffff;
+
+  width: 30px;
+
+  height: 30px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+
+}
+
+
+
+.banner-action-btn:hover {
+
+  background: rgba(15, 23, 42, 0.9);
+
+  border-color: #38bdf8;
+
+  transform: scale(1.12);
+
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45);
+
+}
+
+
+
+.banner-action-btn:active {
+
+  transform: scale(0.95);
+
+}
+
+
+
+.banner-action-btn-story {
+
+  background: rgba(16, 185, 129, 0.25) !important;
+
+  border-color: rgba(52, 211, 153, 0.7) !important;
+
+  color: #a7f3d0 !important;
+
+}
+
+
+
+.banner-action-btn-story:hover {
+
+  background: rgba(16, 185, 129, 0.45) !important;
+
+  border-color: #6ee7b7 !important;
+
+  color: #ffffff !important;
+
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.5) !important;
+
+}
+
+
+
+.banner-action-btn-edit {
+
+  background: rgba(245, 158, 11, 0.25) !important;
+
+  border-color: rgba(251, 191, 36, 0.7) !important;
+
+  color: #fde68a !important;
+
+}
+
+
+
+.banner-action-btn-edit:hover {
+
+  background: rgba(245, 158, 11, 0.45) !important;
+
+  border-color: #fef08a !important;
+
+  color: #ffffff !important;
+
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.5) !important;
+
+}
+
+
+
+.banner-action-btn-share {
+
+  background: rgba(56, 189, 248, 0.2) !important;
+
+  border-color: rgba(125, 211, 252, 0.6) !important;
+
+  color: #e0f2fe !important;
+
+}
+
+
+
+.banner-action-btn-share:hover {
+
+  background: rgba(56, 189, 248, 0.4) !important;
+
+  border-color: #bae6fd !important;
+
+  color: #ffffff !important;
+
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45) !important;
+
+}
+
+
+
+/* Directional Slide Transitions (Absolute full bleed cover) */
+
+.banner-slide,
+
+.modern-banner-slide {
+
+  display: none;
+
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  overflow: hidden;
+
+  z-index: 5;
+
+}
+
+
+
+.banner-slide.active,
+
+.modern-banner-slide.active {
+
+  display: block;
+
+  animation: bannerSlideFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+}
+
+
+
+.banner-slide.slide-from-right,
+
+.modern-banner-slide.slide-from-right {
+
+  display: block;
+
+  animation: slideFromRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+}
+
+
+
+.banner-slide.slide-from-left,
+
+.modern-banner-slide.slide-from-left {
+
+  display: block;
+
+  animation: slideFromLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+}
+
+
+
+@keyframes slideFromRight {
+
+  from { opacity: 0; transform: translateX(35px) scale(0.98); }
+
+  to { opacity: 1; transform: translateX(0) scale(1); }
+
+}
+
+
+
+@keyframes slideFromLeft {
+
+  from { opacity: 0; transform: translateX(-35px) scale(0.98); }
+
+  to { opacity: 1; transform: translateX(0) scale(1); }
+
+}
+
+
+
+@keyframes bannerSlideFade {
+
+  from { opacity: 0; transform: translateY(4px) scale(0.99); }
+
+  to { opacity: 1; transform: translateY(0) scale(1); }
+
+}
+
+
+
+.verse-body {
+
+  text-align: center;
+
+  padding: 2px 4px;
+
+}
+
+
+
+.verse-text {
+
+  font-size: 0.98rem;
+
+  line-height: 1.55;
+
+  font-weight: 800;
+
+  color: #ffffff;
+
+  letter-spacing: 0.1px;
+
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+
+}
+
+
+
+.verse-ref {
+
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+
+}
+
+
+
+.verse-reflection {
+
+  font-size: 0.76rem;
+
+  color: #e2e8f0;
+
+  text-align: center;
+
+  line-height: 1.4;
+
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+
+}
+
+
+
+/* Dots */
+
+.banner-dots {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 6px;
+
+  position: absolute;
+
+  bottom: 10px;
+
+  inset-inline: 0;
+
+  z-index: 20;
+
+}
+
+
+
+.banner-dots .dot {
+
+  width: 8px;
+
+  height: 6px;
+
+  border-radius: 9999px;
+
+  background: rgba(255, 255, 255, 0.4);
+
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  cursor: pointer;
+
+  border: none;
+
+  padding: 0;
+
+}
+
+
+
+.banner-dots .dot:hover {
+
+  background: rgba(255, 255, 255, 0.7);
+
+}
+
+
+
+.banner-dots .dot.active {
+
+  width: 24px;
+
+  background: #ffffff;
+
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 4px rgba(56, 189, 248, 0.8);
+
+}
+
+
+
+/* Ensure toast notifications appear in front of fullscreen modals and story viewers */
+
+#quickToastAlert {
+
+  z-index: 2000000 !important;
+
+}
+
+
+
+
+
+
+
+/* FILE: church-screen.css */
+/* ========================================================================= */
+/* CHURCH SCREEN PRESENTATION MODE (وضع العرض الكنسي على شاشات البروجيكتور)   */
+/* سينمائي • عالي التباين • خطوط كنسية مقروءة من مسافات بعيدة • تحكم خادم العرض */
+/* ========================================================================= */
+
+.church-screen-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--church-screen-bg, #060b18);
+  color: var(--church-screen-text, #fde047);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  user-select: none;
+  overflow: hidden;
+  font-family: 'Amiri', 'Traditional Arabic', 'Segoe UI', Tahoma, serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Subtle sacred gold dust pattern overlay */
+.church-screen-modal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(245, 158, 11, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Header Bar & Control Toolbars */
+.church-screen-header {
+  position: relative;
+  z-index: 30;
+  background: linear-gradient(180deg, rgba(3, 7, 18, 0.95) 0%, rgba(3, 7, 18, 0.75) 75%, transparent 100%);
+  padding: 1rem 1.5rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.church-screen-footer {
+  position: relative;
+  z-index: 30;
+  background: linear-gradient(0deg, rgba(3, 7, 18, 0.95) 0%, rgba(3, 7, 18, 0.75) 75%, transparent 100%);
+  padding: 1.75rem 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Autohide controls when presenter is inactive OR in Clean Mode OR in Fullscreen */
+.church-screen-modal.controls-hidden .church-screen-header,
+.church-screen-modal.clean-mode .church-screen-header,
+.church-screen-modal.fullscreen-presentation .church-screen-header,
+.church-screen-modal:fullscreen .church-screen-header,
+.church-screen-modal:-webkit-full-screen .church-screen-header {
+  opacity: 0;
+  transform: translateY(-30px);
+  pointer-events: none;
+}
+
+.church-screen-modal.controls-hidden .church-screen-footer,
+.church-screen-modal.clean-mode .church-screen-footer,
+.church-screen-modal.fullscreen-presentation .church-screen-footer,
+.church-screen-modal:fullscreen .church-screen-footer,
+.church-screen-modal:-webkit-full-screen .church-screen-footer {
+  opacity: 0;
+  transform: translateY(30px);
+  pointer-events: none;
+}
+
+/* Floating clean mode pill */
+.church-clean-floating-pill {
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.25rem;
+  border-radius: 9999px;
+  background: rgba(10, 17, 34, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f1f5f9;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.church-clean-floating-pill:hover {
+  background: rgba(2, 132, 199, 0.95);
+  border-color: #38bdf8;
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 10px 35px rgba(2, 132, 199, 0.4);
+}
+
+/* Main Projection Canvas / Slide Viewport (Scrollable downwards for tall verses) */
+.church-screen-stage {
+  position: relative;
+  z-index: 20;
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 2.5rem 6rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  text-align: center;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.church-screen-stage::-webkit-scrollbar {
+  width: 8px;
+}
+.church-screen-stage::-webkit-scrollbar-track {
+  background: transparent;
+}
+.church-screen-stage::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+.church-screen-stage::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* Slide Content Card */
+.church-slide-card {
+  width: 100%;
+  max-width: 1300px;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  justify-content: center;
+  align-items: center;
+  min-height: min-content;
+  animation: churchSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes churchSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Clean Typographic Slide Layout */
+.church-slide-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1.25rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #7dd3fc;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.church-verses-block {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.church-verse-row {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.church-verse-num {
+  display: inline;
+  font-family: inherit;
+  font-weight: 700;
+  vertical-align: baseline;
+  user-select: none;
+}
+
+.church-arabic-text {
+  font-family: 'Amiri', 'Traditional Arabic', Tahoma, serif;
+  font-weight: 700;
+  line-height: 1.7;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 25px rgba(0, 0, 0, 0.5);
+  direction: rtl;
+  text-align: center;
+  max-width: 1150px;
+}
+
+/* Appearance Settings Popover (لوحة ألوان الخط والخلفية) */
+.church-screen-popover {
+  position: absolute;
+  top: 4.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: 92%;
+  max-width: 440px;
+  background: rgba(10, 17, 34, 0.96);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(2, 132, 199, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  animation: churchPopoverIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes churchPopoverIn {
+  from { opacity: 0; transform: translate(-50%, -10px) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* Color Swatches */
+.color-swatch {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.color-swatch:hover {
+  transform: scale(1.15);
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+}
+
+.color-swatch.active {
+  transform: scale(1.18);
+  border-color: #ffffff;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.8);
+  outline: 2px solid #f59e0b;
+}
+
+.color-picker-label {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px dashed rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.color-picker-label:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #38bdf8;
+  transform: scale(1.15);
+}
+
+/* Control Buttons & Pills */
+.church-screen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.church-screen-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+.church-screen-btn:active {
+  transform: scale(0.96);
+}
+
+.church-screen-btn.active {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(2, 132, 199, 0.5);
+}
+
+/* Quick Nav Overlay Tap Zones (Left / Right) */
+.church-screen-tap-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18%;
+  z-index: 25;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.church-screen-tap-zone:hover {
+  opacity: 0.7;
+}
+
+.church-screen-tap-zone.zone-next {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: 2rem;
+  background: linear-gradient(90deg, rgba(2, 132, 199, 0.2) 0%, transparent 100%);
+}
+
+.church-screen-tap-zone.zone-prev {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 2rem;
+  background: linear-gradient(-90deg, rgba(2, 132, 199, 0.2) 0%, transparent 100%);
+}
+
+.church-screen-tap-arrow {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 9999px;
+  background: rgba(3, 7, 18, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Progress bar along bottom */
+.church-screen-progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.church-screen-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 50%, #f59e0b 100%);
+  transition: width 0.3s ease;
+}
+
+.church-slide-counter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1.25rem;
+  border-radius: 9999px;
+  background: rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.2);
+}
+
+/* Index Drawer / Selector Modal */
+.church-library-drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  height: 100%;
+  max-height: 100vh;
+  max-height: 100dvh;
+  width: 100%;
+  max-width: 440px;
+  background: var(--church-screen-bg, rgba(8, 14, 29, 0.98));
+  color: var(--church-screen-text, #ffffff);
+  backdrop-filter: blur(16px);
+  border-left: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: -10px 0 35px rgba(0, 0, 0, 0.85);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Amiri', 'Traditional Arabic', 'Segoe UI', Tahoma, serif;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.church-library-drawer.open {
+  transform: translateX(0);
+}
+
+.church-index-item {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.church-index-item:hover {
+  transform: translateX(-3px);
+}
+
+#churchScreenLibraryList {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 7rem !important;
+  scroll-behavior: smooth;
+}
+
+#churchScreenLibraryList::-webkit-scrollbar {
+  width: 6px;
+}
+#churchScreenLibraryList::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+#churchScreenLibraryList::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.3);
+  border-radius: 9999px;
+}
+#churchScreenLibraryList::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.6);
+}
+
+/* Launcher Widgets & Buttons */
+.church-screen-reading-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #f0f9ff;
+  color: #0284c7;
+  border: 1px solid #bae6fd;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.church-screen-reading-btn:hover {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+  transform: translateY(-1px);
+}
+
+.church-screen-reading-btn:active {
+  transform: scale(0.96);
+}
+
+
+/* FILE: services.css */
+/* ========================================================================= */
+/* تمييز اليوم الحالي (Today) ببوينت في الزاوية اليمنى وبوردر واضح وبارز       */
+/* ========================================================================= */
+.day-item.is-today {
+  border: 2px solid #0284c7;
+  background: #f8fbff;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.12);
+}
+
+.day-item.is-today .day-name,
+.day-item.is-today span {
+  color: #0284c7;
+  font-weight: 800;
+}
+
+.day-item.is-today .day-num,
+.day-item.is-today strong {
+  color: #0369a1;
+  font-weight: 900;
+}
+
+/* البوينت (نقطة مميزة) في زاوية كارت اليوم أعلى اليمين */
+.day-item.is-today::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0284c7;
+  transition: all 0.2s ease;
+}
+
+/* عندما يكون اليوم الحالي هو المحدد والمعروض حالياً */
+.day-item.is-today.active {
+  background: #0284c7;
+  border-color: #0284c7;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.38);
+  transform: translateY(-2px);
+}
+.day-item.is-today.active span,
+.day-item.is-today.active strong {
+  color: #ffffff;
+}
+
+.day-item.is-today.active::after {
+  background: white;
+}
+
+/* شريط الفئات الأفقي (يستخدم القواعد الموحدة من base.css) */
+
+.chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip.active {
+  background: #0284c7;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.2);
+}
+
+.chip-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: #e0f2fe;
+  color: #0284c7;
+  transition: all 0.2s;
+}
+
+.chip.active .chip-count-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.btn-my-schedule {
+  background: #eff6ff;
+  color: #0284c7;
+  border: 1px solid #bfdbfe;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s;
+}
+.btn-my-schedule.active {
+  background: #0284c7;
+  color: #fff;
+  border-color: #0284c7;
+}
+
+/* ========================================================================= */
+/* منتدى وصفحة الكنيسة (Church Community Feed / Forum)                      */
+/* ========================================================================= */
+.forum-post-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forum-post-card:hover {
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+}
+
+.forum-reaction-btn {
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.forum-reaction-btn:active {
+  transform: scale(0.96);
+}
+
+.forum-comment-bubble {
+  position: relative;
+  word-break: break-word;
+}
+
+.forum-comment-input:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* ========================================================================= */
+/* قراءات اليوم وخدمة المذبح (Today's Readings & Altar Booking)               */
+/* ========================================================================= */
+.reading-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reading-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.reading-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.reading-ref {
+  font-size: 0.82rem;
+  color: #0284c7;
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.katamars-btn {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.katamars-btn:hover {
+  background: #e2e8f0;
+  color: #0284c7;
+}
+
+.actions-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-book {
+  flex: 1;
+  background: #0284c7;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.btn-book:hover {
+  background: #0369a1;
+}
+
+.btn-book.is-booked {
+  background: #fee2e2;
+  color: #ef4444;
+  border: 1px solid #fca5a5;
+}
+
+.btn-book.is-booked:hover {
+  background: #fecaca;
+}
+
+.btn-toggle-list {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.btn-toggle-list:hover {
+  background: #f1f5f9;
+}
+
+.arrow-icon {
+  font-size: 0.75rem;
+  transition: transform 0.25s ease;
+}
+
+.arrow-icon.open {
+  transform: rotate(180deg);
+}
+
+.dropdown-list {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 0px solid transparent;
+}
+
+.dropdown-list.open {
+  max-height: 600px;
+  transition: max-height 0.3s ease-in-out;
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 12px;
+  margin-top: 2px;
+}
+
+.liturgy-deacon-row,
+.list-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-direction: row !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.liturgy-deacon-row:hover,
+.list-item:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.liturgy-deacon-row.is-me,
+.list-item.is-me {
+  background: #f0fdf4;
+  border-color: #86efac;
+  box-shadow: 0 1px 3px rgba(34, 197, 94, 0.08);
+}
+
+.account-info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+
+.order-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: white;
+  border: 1.5px solid #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.user-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  color: #0369a1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1.5px solid #bae6fd;
+  box-shadow: 0 1px 3px rgba(2, 132, 199, 0.1);
+}
+
+.user-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.user-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.booking-time {
+  font-size: 0.75rem !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 4px 8px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  margin-inline-start: auto !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.liturgy-deacon-row.is-me .booking-time,
+.list-item.is-me .booking-time {
+  background: #ffffff !important;
+  border-color: #bbf7d0 !important;
+  color: #166534 !important;
+}
+
+.empty-state {
+  font-size: 0.8rem;
+  color: #64748b;
+  text-align: center;
+  padding: 12px 0;
+}
+
+
+
+/* FILE: sacraments.css */
+/* ========================================================================= */
+/* SACRAMENTS & PASTORAL PRAYERS STYLES                                      */
+/* ========================================================================= */
+
+.sacrament-card {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sacrament-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -3px rgba(2, 132, 199, 0.12);
+}
+
+.sacrament-card:active {
+  transform: scale(0.985);
+}
+
+/* إذا كان هناك كارت فردي لوحده في شبكة العمودين، يظهر في المنتصف بنفس حجم الكروت العادية دون أن يمتد بعرض الصفحة */
+.grid-cols-2 > *:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: calc(50% - 0.45rem);
+  margin-inline: auto;
+}
+
+/* ========================================================================= */
+/* CLEAN ACCORDION TRACKING TICKETS & ARCHIVE (سجل المتابعة النظيف والأرشيف)  */
+/* ========================================================================= */
+
+.clean-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.clean-card:hover {
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+  border-color: #cbd5e1;
+}
+
+/* الوجهة الأساسية للكارت (دائماً مرئية وخفيفة) */
+.clean-card .card-face {
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.clean-card .icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.clean-card:hover .icon-box {
+  transform: scale(1.05);
+}
+
+.theme-gold { background: #fef3c7; color: #b45309; }
+.theme-blue { background: #e0f2fe; color: #0284c7; }
+.theme-emerald { background: #dcfce7; color: #15803d; }
+.theme-rose { background: #ffe4e6; color: #be123c; }
+
+.clean-card .card-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.clean-card .card-meta h4 {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clean-card .status-summary {
+  font-size: 11.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text-approved { color: #16a34a; }
+.text-rejected { color: #dc2626; }
+.text-pending { color: #d97706; }
+
+/* مؤشر السهم الدوار عند الفتح */
+.expand-arrow {
+  color: #94a3b8;
+  font-size: 10px;
+  transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+  background: #f8fafc;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+}
+
+.clean-card.open .expand-arrow {
+  transform: rotate(180deg);
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* التفاصيل المخفية وتظهر عند الضغط */
+.clean-card .card-drawer {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.25s ease;
+  background: #fafcff;
+  border-top: 1px solid #f1f5f9;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clean-card.open .card-drawer {
+  max-height: 380px;
+  opacity: 1;
+  padding: 14px 16px;
+}
+
+/* شريط تتبع المراحل */
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 8px 8px 0;
+}
+
+.stepper-bg-line {
+  position: absolute;
+  top: 14px;
+  right: 25px;
+  left: 25px;
+  height: 2px;
+  background: #e2e8f0;
+}
+
+.step-node {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.step-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #cbd5e1;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.step-dot.active-green { border-color: #16a34a; background: #16a34a; }
+.step-dot.active-amber { border-color: #d97706; background: #d97706; }
+.step-dot.active-red { border-color: #dc2626; background: #dc2626; }
+
+.step-time {
+  font-size: 9.5px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+/* بطاقة التعليمات داخل الدرج */
+.drawer-message {
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.drawer-message.success {
+  background: #f0fdf4;
+  border: 1px dashed #86efac;
+  color: #14532d;
+}
+
+.drawer-message.danger {
+  background: #fef2f2;
+  border: 1px dashed #fca5a5;
+  color: #7f1d1d;
+}
+
+.drawer-message.pending {
+  background: #fffbeb;
+  border: 1px dashed #fde68a;
+  color: #92400e;
+}
+
+/* أزرار الإجراء السريعة داخل التفاصيل */
+.drawer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.btn-action {
+  border: none;
+  padding: 5px 12px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  transition: all 0.2s ease;
+}
+
+.btn-action:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.btn-action.delete {
+  color: #dc2626;
+  border-color: #fecaca;
+  background: #fff5f5;
+}
+
+.btn-action.delete:hover {
+  background: #fee2e2;
+}
+
+.btn-action.restore {
+  color: #0284c7;
+  border-color: #bae6fd;
+  background: #f0f9ff;
+}
+
+.btn-action.restore:hover {
+  background: #e0f2fe;
+}
+
+
+
+
+/* FILE: profile-modal.css */
+/* ========================================================================= */
+/* DIGITAL ID PROFILE SHOWCASE & CARDS STYLES                               */
+/* ========================================================================= */
+
+/* Profile Edit Sub-Modals & Bottom Sheets (Always completely above profile showcase) */
+.profile-edit-modal {
+  z-index: 99999 !important;
+}
+.profile-edit-modal > div {
+  z-index: 100000 !important;
+  position: relative;
+}
+
+/* Facebook-Style Verified Badge (Uniform Size & Appearance) */
+.fb-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  min-height: 17px;
+  background-color: #1877f2;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 9.5px;
+  line-height: 1;
+  flex-shrink: 0;
+  vertical-align: middle;
+  box-shadow: 0 1px 3px rgba(24, 119, 242, 0.35);
+}
+.fb-custom-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  min-height: 17px;
+  background-color: #f59e0b;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 9px;
+  line-height: 1;
+  flex-shrink: 0;
+  vertical-align: middle;
+  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.35);
+}
+
+/* Digital Membership Pass in Profile */
+.membership-pass-card {
+  background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0284c7 100%);
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.22);
+  border: 1px solid rgba(186, 230, 253, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.membership-pass-card:hover {
+  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.32);
+}
+
+.profile-modal-content::-webkit-scrollbar {
+  width: 5px;
+}
+.profile-modal-content::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+}
+.profile-modal-content::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* Header Profile Card */
+.profile-card {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(2, 132, 199, 0.06);
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  position: relative;
+}
+.cover {
+  height: 140px;
+  background: linear-gradient(135deg, #0369a1 0%, #0284c7 50%, #38bdf8 100%);
+  position: relative;
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  opacity: 0.8;
+}
+.avatar-wrapper {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin: -44px auto 10px;
+  z-index: 10;
+}
+.camera-btn {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  background: #0284c7;
+  color: #fff;
+  border: 2.5px solid #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+.camera-btn:hover {
+  transform: scale(1.1);
+  background: #0369a1;
+}
+.profile-header-info {
+  text-align: center;
+  padding: 0 16px 16px;
+}
+
+/* Progress Bar Card */
+.progress-card {
+  background: #ffffff;
+  padding: 16px 20px;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.progress-bar {
+  height: 9px;
+  width: 100%;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  border-radius: 99px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Section Cards */
+.info-card {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  padding: 18px 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.info-card:hover {
+  border-color: #bae6fd;
+}
+.info-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #e2e8f0;
+}
+.info-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.info-card-title i {
+  color: #0284c7;
+}
+.edit-btn {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #0284c7;
+  cursor: pointer;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+.edit-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.info-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+}
+.info-value {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Address & Mini Map Card */
+.location-box {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #0369a1;
+  font-weight: 600;
+}
+.location-box i {
+  color: #0284c7;
+  font-size: 1.1rem;
+}
+
+/* Styled Interactive Mini-Map */
+.mini-map-box {
+  height: 94px;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 10px;
+  border: 1px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mini-map-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.8) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.8) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+.mini-map-roads {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 40% 50%, rgba(2, 132, 199, 0.15) 0%, transparent 65%),
+    linear-gradient(35deg, transparent 40%, rgba(255, 255, 255, 0.9) 42%, rgba(255, 255, 255, 0.9) 46%, transparent 48%),
+    linear-gradient(-45deg, transparent 55%, rgba(255, 255, 255, 0.9) 57%, rgba(255, 255, 255, 0.9) 61%, transparent 63%);
+}
+
+/* Family Members List */
+.family-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.family-member {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+.family-member:hover {
+  background: #ffffff;
+  border-color: #bae6fd;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+.member-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.member-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0284c7;
+  border: 1.5px solid #bae6fd;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  background: #dcfce7;
+  color: #15803d;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 700;
+}
+.badge-manual {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+
+#profChurchSuggestionsDropdown,
+#familySearchResultsContainer,
+#editProfChurchSuggestionsDropdown {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  animation: fadeInDown 0.15s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+/* FILE: chat-view.css */
+/* ========================================================================= */
+/* WHATSAPP-STYLE CHAT & SERVICES LIST (UNIFORM ROWS)                        */
+/* ========================================================================= */
+.wa-row-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: #ffffff;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+.wa-row-item:hover {
+  background-color: #f8fafc;
+}
+
+.wa-row-item:active {
+  background-color: #f1f5f9;
+}
+
+.wa-row-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 14px;
+  right: 74px;
+  height: 1px;
+  background-color: #f1f5f9;
+}
+
+/* ========================================================================= */
+/* WHATSAPP SWIPE-TO-REPLY & INTERACTIVE ELEMENTS                            */
+/* ========================================================================= */
+.wa-swipe-wrapper {
+  position: relative;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.wa-swipe-icon-holder {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) scale(0.6);
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: rgba(0, 128, 105, 0.15);
+  color: #008069;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.wa-swipe-icon-holder.active {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.15);
+  background-color: #008069;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 128, 105, 0.35);
+}
+
+/* WhatsApp Date Divider Pill */
+.wa-date-divider {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+  user-select: none;
+}
+
+.wa-date-pill {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  color: #54656f;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 8px;
+  box-shadow: 0 1px 1.5px rgba(11, 20, 26, 0.12);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* WhatsApp Message Info Receipt ticks */
+.wa-ticks-blue {
+  color: #53bdeb;
+  font-weight: bold;
+}
+.wa-ticks-gray {
+  color: #8696a0;
+  font-weight: bold;
+}
+
+
+

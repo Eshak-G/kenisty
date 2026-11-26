@@ -38,20 +38,10 @@
     }
   </style>
   
-  <!-- Standalone Local Assets & Global CDN Edge Fallback -->
+  <!-- Standalone Styles & Global CDN Edge Fallback -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/vendor/tailwindcss.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  
-  <!-- App Specific Styles -->
-  <link rel="stylesheet" href="assets/css/home.css">
-  <link rel="stylesheet" href="assets/css/sacraments.css">
-  <link rel="stylesheet" href="assets/css/services.css">
-  <link rel="stylesheet" href="assets/css/profile-modal.css">
-  <link rel="stylesheet" href="assets/css/chat-view.css">
-  <link rel="stylesheet" href="assets/css/church-screen.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body id="appBody" class="phone-frame-mode bg-[#f0f7ff] text-[#0f172a] antialiased font-sans select-none h-screen h-[100dvh] overflow-hidden celestial-pattern-light transition-colors duration-300">
 
@@ -75,7 +65,7 @@
         <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
         
         <div class="relative z-10 flex flex-col items-center justify-center py-1">
-          <img src="assets/images/kenisty_logo_transparent.png" alt="كنيستي" class="w-full max-w-[260px] h-auto object-contain drop-shadow-md select-none transition-transform hover:scale-[1.02]">
+          <img src="logo.png" onerror="this.src='assets/images/kenisty_logo_transparent.png'" alt="كنيستي" class="w-full max-w-[260px] h-auto object-contain drop-shadow-md select-none transition-transform hover:scale-[1.02]">
           <p class="text-white/85 text-[11px] font-medium mt-1">تطبيق متابعة الكنيسة القبطية الأرثوذكسية ✝</p>
         </div>
       </div>
@@ -2765,24 +2755,7 @@
     <span id="quickToastText"></span>
   </div>
 
-  <script src="data/churches.data.js"></script>
-  <script src="core/state.js"></script>
-  <script src="core/date-simulator.js"></script>
-  <script src="core/coptic-calendar.js"></script>
-  <script src="core/modal-manager.js"></script>
-  <script src="core/toast.js"></script>
-  <script src="core/pdf-engine.js"></script>
-  <script src="core/router.js"></script>
-  <script src="core/church-backend.js"></script>
-  <script src="core/owner-engine.js"></script>
-  <script src="components/church-selector/church-selector.js"></script>
-  <script src="components/chat-view/chat-view.js"></script>
-  <script src="components/notifications-modal/notifications-modal.js"></script>
-  <script src="components/profile-modal/profile-modal.js"></script>
-  <script src="views/home/home.js"></script>
-  <script src="views/meetings/meetings.js"></script>
-  <script src="views/classes/classes.js"></script>
-  <script src="core/auth-engine.js"></script>
+  <!-- Unified App Engine Bundle -->
   <script src="app.js"></script>
 </body>
 </html>
