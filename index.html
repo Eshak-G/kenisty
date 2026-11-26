@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="phone-frame-mode">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>كنيستي | تطبيق الشعب والمستخدم (KENISTY User App)</title>
+  
+  <script>
+    try {
+      document.documentElement.classList.add('phone-frame-mode');
+      if (localStorage.getItem('coptic_is_logged_in') === 'true') {
+        document.documentElement.classList.add('coptic-user-authenticated');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    html:not(.coptic-user-authenticated) #mobileAppFrame > header,
+    html:not(.coptic-user-authenticated) #appMainScrollArea,
+    html:not(.coptic-user-authenticated) #appBottomNav,
+    html:not(.coptic-user-authenticated) #userProfileModal {
+      display: none !important;
+    }
+    #authInitialScreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-width: 100vw !important;
+      z-index: 99999999 !important;
+      background-color: #f0f7ff !important;
+    }
+    html.coptic-user-authenticated #authInitialScreen {
+      display: none !important;
+    }
+    html:not(.coptic-user-authenticated) #authInitialScreen {
+      display: flex !important;
+    }
+  </style>
+  
+  <!-- Standalone Local Assets & Global CDN Edge Fallback -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/vendor/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  
+  <!-- App Specific Styles -->
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/sacraments.css">
+  <link rel="stylesheet" href="assets/css/services.css">
+  <link rel="stylesheet" href="assets/css/profile-modal.css">
+  <link rel="stylesheet" href="assets/css/chat-view.css">
+  <link rel="stylesheet" href="assets/css/church-screen.css">
+</head>
+<body id="appBody" class="phone-frame-mode bg-[#f0f7ff] text-[#0f172a] antialiased font-sans select-none h-screen h-[100dvh] overflow-hidden celestial-pattern-light transition-colors duration-300">
+
+  <!-- ========================================================================= -->
+  <!-- شاشة تسجيل الدخول وإنشاء الحساب بالبريد الإلكتروني (AUTH GATEWAY)         -->
+  <!-- ========================================================================= -->
+  <!-- ========================================================================= -->
+<!-- شاشة تسجيل الدخول وإنشاء الحساب بالبريد الإلكتروني (AUTH GATEWAY)         -->
+<!-- ========================================================================= -->
+<!-- ========================================================================= -->
+<!-- شاشة تسجيل الدخول والتحقق بالبريد الإلكتروني (KENISTY AUTH GATEWAY)        -->
+<!-- ========================================================================= -->
+<section id="authInitialScreen" class="fixed inset-0 z-[99999999] bg-[#f0f7ff] flex items-center justify-center w-full h-full h-screen h-[100dvh] overflow-hidden select-none animate-in fade-in duration-200" aria-label="شاشة تسجيل الدخول">
+  <!-- بطاقة شاشة الدخول المتمركزة في المنتصف بشكل متناسق مع حجم الهاتف 448px -->
+  <div class="w-full max-w-md h-full max-h-screen sm:max-h-[96dvh] sm:my-auto flex flex-col bg-gradient-to-b from-[#f0f9ff] via-white to-[#f8fafc] sm:border sm:border-sky-200/80 sm:rounded-3xl sm:shadow-2xl overflow-y-auto relative">
+    
+    <!-- Top KENISTY Church Brand Header & Logo -->
+    <div class="px-5 pt-6 pb-2 text-center shrink-0">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#12397e] via-[#1d4ed8] to-[#2563eb] shadow-xl shadow-blue-900/20 border border-blue-400/30 p-4 transition-all">
+        <!-- Subtle Ecclesiastical Pattern Overlay -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="relative z-10 flex flex-col items-center justify-center py-1">
+          <img src="assets/images/kenisty_logo_transparent.png" alt="كنيستي" class="w-full max-w-[260px] h-auto object-contain drop-shadow-md select-none transition-transform hover:scale-[1.02]">
+          <p class="text-white/85 text-[11px] font-medium mt-1">تطبيق متابعة الكنيسة القبطية الأرثوذكسية ✝</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segmented Tab Switcher (تسجيل الدخول • إنشاء حساب جديد) -->
+    <div id="authTabsHeader" class="px-5 shrink-0 my-2">
+      <div class="bg-slate-100 p-1 rounded-2xl flex items-center gap-1 border border-slate-200/80">
+        <button type="button" id="authTabBtnLogin" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-xl text-xs font-black bg-white text-[#0284c7] shadow-xs transition cursor-pointer">
+          <i class="fa-solid fa-right-to-bracket ml-1"></i>
+          <span>تسجيل الدخول</span>
+        </button>
+        <button type="button" id="authTabBtnRegister" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-800 transition cursor-pointer">
+          <i class="fa-solid fa-user-plus ml-1"></i>
+          <span>إنشاء حساب جديد</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Form Container -->
+    <div class="flex-1 px-5 pb-6 overflow-y-auto space-y-3.5">
+      
+      <!-- ================= CARD 1: LOGIN FORM ================= -->
+      <div id="authLoginCard" class="space-y-3.5">
+        <form onsubmit="handleAuthLoginSubmit(event)" class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              البريد الإلكتروني <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <input required type="email" id="authLoginEmail" placeholder="name@example.com" value="owner@church.com" class="w-full pl-9 pr-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] focus:outline-none transition font-sans text-left dir-ltr">
+              <i class="fa-regular fa-envelope absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-bold text-slate-700">
+                كلمة المرور <span class="text-rose-500">*</span>
+              </label>
+              <button type="button" onclick="switchAuthTab('forgot')" class="text-[10px] text-[#0284c7] hover:text-[#0369a1] font-bold transition cursor-pointer">
+                نسيت كلمة المرور؟
+              </button>
+            </div>
+            <div class="relative">
+              <input required type="password" id="authLoginPassword" placeholder="أدخل كلمة المرور" value="123" class="w-full pl-9 pr-9 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] focus:outline-none transition font-sans">
+              <i class="fa-solid fa-lock absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <button type="button" onclick="toggleAuthPasswordVisibility('authLoginPassword')" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                <i class="fa-solid fa-eye text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#0284c7] to-[#0369a1] hover:from-[#0369a1] hover:to-[#075985] active:scale-[0.99] text-white font-black text-xs flex items-center justify-center gap-2 transition shadow-md shadow-sky-500/25 cursor-pointer mt-1">
+            <i class="fa-solid fa-right-to-bracket text-sm"></i>
+            <span>تسجيل الدخول والدخول للتطبيق</span>
+          </button>
+        </form>
+
+        <!-- Single Device & Security Notice -->
+        <div class="p-2.5 bg-sky-50/70 rounded-2xl border border-sky-100 flex items-center gap-2 text-[10.5px] text-slate-600">
+          <i class="fa-solid fa-shield-halved text-[#0284c7] text-xs shrink-0"></i>
+          <span>حساب محمي: يمكنك تسجيل الدخول كمسؤول كنيسة أو فرد من الشعب والوصول لخدمات كنيستك.</span>
+        </div>
+
+        <!-- Quick 1-Click Demo Accounts Section -->
+        <div class="bg-white/90 rounded-2xl p-3.5 border border-sky-100 shadow-2xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1">
+              <i class="fa-solid fa-bolt text-amber-500 text-xs"></i>
+              <span>دخول سريع مباشر للتجربة والاختبار:</span>
+            </span>
+            <span class="text-[10px] text-slate-400 font-mono">كلمة السر: 123</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <!-- 1. مسؤول الكنيسة -->
+            <button type="button" onclick="handleQuickDemoLogin('church_owner')" class="p-2.5 rounded-xl bg-gradient-to-l from-amber-50 to-amber-100/60 hover:from-amber-100 hover:to-amber-200/80 text-amber-950 text-[11px] font-bold text-right flex items-center gap-2 transition border border-amber-200/80 cursor-pointer shadow-2xs active:scale-95">
+              <span class="w-7 h-7 shrink-0 flex items-center justify-center p-0.5 bg-white rounded-lg shadow-2xs border border-amber-200 text-amber-500">
+                <i class="fa-solid fa-crown text-xs"></i>
+              </span>
+              <div class="min-w-0 flex-1">
+                <span class="block truncate font-black text-amber-900">مسؤول الكنيسة</span>
+                <span class="block text-[9px] text-amber-700 font-mono truncate">owner@church.com</span>
+              </div>
+            </button>
+            <!-- 2. فرد الشعب -->
+            <button type="button" onclick="handleQuickDemoLogin('parishioner')" class="p-2.5 rounded-xl bg-gradient-to-l from-sky-50 to-sky-100/60 hover:from-sky-100 hover:to-sky-200/80 text-sky-950 text-[11px] font-bold text-right flex items-center gap-2 transition border border-sky-200/80 cursor-pointer shadow-2xs active:scale-95">
+              <span class="w-7 h-7 shrink-0 flex items-center justify-center p-0.5 bg-white rounded-lg shadow-2xs border border-sky-200 text-[#0284c7]">
+                <i class="fa-solid fa-user text-xs"></i>
+              </span>
+              <div class="min-w-0 flex-1">
+                <span class="block truncate font-black text-sky-900">فرد من الشعب</span>
+                <span class="block text-[9px] text-sky-700 font-mono truncate">user@church.com</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= CARD 2: REGISTER FORM ================= -->
+      <div id="authRegisterCard" class="space-y-3.5 hidden">
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-3">
+          
+          <!-- Dynamic Alert Banner for Live Validation Feedback -->
+          <div id="authRegAlert" class="hidden p-3 rounded-2xl text-xs font-bold text-rose-800 bg-rose-50 border border-rose-200 flex items-center gap-2.5 transition">
+            <i class="fa-solid fa-circle-exclamation text-rose-600 text-base shrink-0"></i>
+            <span id="authRegAlertText" class="leading-relaxed">يرجى مراجعة البيانات المدخلة</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              الاسم بالكامل <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <input type="text" id="authRegName" oninput="handleLiveAuthRegValidation()" placeholder="مثال: بيشوي سمير يوسف" class="w-full px-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] focus:outline-none transition font-semibold">
+              <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              البريد الإلكتروني <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <input type="email" id="authRegEmail" oninput="handleLiveAuthRegValidation()" placeholder="name@example.com" class="w-full pl-3 pr-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] focus:outline-none transition font-mono dir-ltr text-left">
+              <i class="fa-regular fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              نوع الحساب والصلاحية <span class="text-rose-500">*</span>
+            </label>
+            <select id="authRegRole" class="w-full px-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] focus:outline-none transition font-bold text-slate-800">
+              <option value="parishioner">👤 فرد من الشعب (متابعة الجداول والاجتماعات والحصص)</option>
+              <option value="church_owner">👑 مسؤول / مالك كنيسة (إدارة الكنيسة والمواعيد والأنشطة)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              اسم الكنيسة التابع لها <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="authRegChurch" value="كنيسة السيدة العذراء ومارمرقس" placeholder="مثال: كنيسة مارمرقس" class="w-full px-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] focus:outline-none transition font-semibold">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              كلمة المرور <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <input type="password" id="authRegPassword" oninput="handleLiveAuthRegValidation()" placeholder="كلمة المرور (3 خانات فأكثر)" class="w-full pl-9 pr-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] focus:outline-none transition">
+              <button type="button" onclick="toggleAuthPasswordVisibility('authRegPassword')" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+                <i class="fa-solid fa-eye text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              تأكيد كلمة المرور <span class="text-rose-500">*</span>
+            </label>
+            <input type="password" id="authRegConfirmPassword" oninput="handleLiveAuthRegValidation()" placeholder="أعد إدخال كلمة المرور للتأكيد" class="w-full px-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] focus:outline-none transition">
+            <div id="authRegConfirmError" class="hidden text-[10px] text-rose-500 mt-1 font-bold"></div>
+            <div id="authRegConfirmMatch" class="hidden text-[10px] text-emerald-600 mt-1 font-bold flex items-center gap-1">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>كلمتا المرور متطابقتان ✓</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="handleAuthRegisterSubmit(event)" id="btnAuthRegSubmit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0284c7] to-[#0369a1] hover:from-[#0369a1] hover:to-[#075985] active:scale-[0.99] text-white font-black text-xs flex items-center justify-center gap-2 transition shadow-md shadow-sky-500/25 cursor-pointer mt-2">
+            <i class="fa-solid fa-paper-plane text-sm"></i>
+            <span>إرسال رمز التحقق للبريد الإلكتروني ومتابعة التسجيل ✉️</span>
+          </button>
+          
+          <p class="text-[10.5px] text-slate-500 text-center font-medium leading-relaxed mt-1">
+            🔒 أمان الحساب: يتم إرسال رمز تحقق سري (OTP) إلى بريدك فوراً لتأكيد الحساب قبل التفعيل.
+          </p>
+        </div>
+      </div>
+
+      <!-- ================= CARD 3: OTP VERIFICATION FORM ================= -->
+      <div id="authOtpCard" class="space-y-4 hidden">
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-4 text-center">
+          
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl text-[#0284c7]">
+            <i class="fa-solid fa-envelope-circle-check"></i>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-black text-slate-800">تأكيد وتفعيل الحساب الكنسي (OTP)</h3>
+            <p class="text-xs text-slate-500 mt-1">
+              تم إرسال كود التحقق السري إلى البريد:
+              <strong id="authOtpTargetEmailDisplay" class="text-[#0284c7] font-mono block mt-1 dir-ltr text-xs font-bold">user@example.com</strong>
+            </p>
+          </div>
+
+          <!-- Alert for OTP errors -->
+          <div id="authOtpErrorAlert" class="hidden p-3 rounded-2xl text-xs font-bold text-rose-800 bg-rose-50 border border-rose-200 flex items-center gap-2 text-right">
+            <i class="fa-solid fa-circle-exclamation text-rose-600 text-base shrink-0"></i>
+            <span id="authOtpErrorAlertText">رمز التحقق غير صحيح، يرجى إعادة المحاولة</span>
+          </div>
+
+          <!-- Realistic Real-Time & Live Email Notice Card -->
+          <div class="bg-gradient-to-br from-sky-50 via-white to-sky-100/70 rounded-2xl p-4 border-2 border-sky-300 shadow-md text-right space-y-2.5 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-sky-200/80 pb-2">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-[#0284c7] text-white flex items-center justify-center text-xs shadow-xs">
+                  <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <div>
+                  <span class="block text-[11px] font-black text-slate-800">تم إرسال إيميل حقيقي عبر خادم Google ✉️</span>
+                  <span class="block text-[9.5px] text-slate-500 font-mono">من: eshakgerges59@gmail.com</span>
+                </div>
+              </div>
+              <span class="text-[9px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200">مرسل الآن ✓</span>
+            </div>
+
+            <div class="text-[11px] text-slate-700 leading-relaxed font-semibold">
+              سلام ونعمة يا <span id="authSimulatedEmailRecipientName" class="font-black text-[#0284c7]">المستخدم</span> ✝<br>
+              تم إرسال كود التفعيل إلى بريدك الفعلي (تفقد صندوق الوارد أو مجلد Spam/Junk).<br>
+              كود التحقق المولد لحسابك هو:
+            </div>
+
+            <!-- The Big OTP Code Banner with 1-click fill -->
+            <div class="bg-white rounded-xl p-3 border border-sky-200 text-center space-y-1.5 shadow-2xs">
+              <div class="text-[10px] text-slate-400 font-bold">رمز التحقق السري (OTP):</div>
+              <div id="authSimulatedEmailCodeDisplay" class="text-3xl font-black text-[#0284c7] tracking-[0.4em] font-mono select-all">
+                ----
+              </div>
+              <button type="button" onclick="fillAuthDemoOtp()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-l from-sky-500 to-[#0284c7] hover:from-[#0284c7] hover:to-[#0369a1] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-sm active:scale-95">
+                <i class="fa-solid fa-paste text-xs"></i>
+                <span>إدراج هذا الرمز تلقائياً في خانة التحقق</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- OTP Input Form -->
+          <form onsubmit="handleAuthOtpSubmit(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">أدخل رمز التحقق (4 أرقام):</label>
+              <input required type="text" maxlength="4" id="authOtpCodeInput" placeholder="----" class="w-44 mx-auto text-center py-2.5 text-2xl font-black tracking-[0.4em] bg-slate-50 border-2 border-sky-300 rounded-2xl focus:bg-white focus:border-[#0284c7] focus:outline-none transition font-mono dir-ltr">
+            </div>
+
+            <!-- Demo shortcut bypass code -->
+            <div class="flex items-center justify-center gap-1.5 flex-wrap pt-0.5">
+              <button type="button" onclick="fillAuthDemoOtp('1234')" class="px-3 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-black text-[11px] transition shadow-2xs flex items-center gap-1 cursor-pointer" title="تخطي فوري بكود الطوارئ">
+                <i class="fa-solid fa-bolt text-amber-500 text-[10px]"></i>
+                <span>كود الطوارئ السريع (1234)</span>
+              </button>
+              <span class="text-[10px] text-slate-400">أو</span>
+              <button type="button" onclick="fillAuthDemoOtp()" class="px-3 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-[11px] transition shadow-2xs flex items-center gap-1 cursor-pointer">
+                <span>الكود الفعلي:</span>
+                <span id="authDemoOtpBadge" class="font-mono font-black text-amber-700">----</span>
+              </button>
+            </div>
+
+            <!-- Timer and Resend -->
+            <div class="flex items-center justify-between text-xs px-2 pt-1">
+              <span id="authOtpTimerText" class="text-slate-500 font-mono text-[11px]">صلاحية الرمز: ٠٥:٠٠</span>
+              <button type="button" id="authOtpResendBtn" onclick="resendAuthOtp()" class="text-[#0284c7] hover:text-[#0369a1] font-bold text-xs transition cursor-pointer">
+                إعادة إرسال الرمز 🔄
+              </button>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0284c7] to-[#0369a1] hover:from-[#0369a1] hover:to-[#075985] active:scale-[0.99] text-white font-black text-xs flex items-center justify-center gap-2 transition shadow-lg shadow-sky-600/30 cursor-pointer mt-1">
+              <i class="fa-solid fa-check-double text-sm"></i>
+              <span>تأكيد رمز التحقق وتفعيل الحساب ✝</span>
+            </button>
+
+            <button type="button" onclick="cancelAuthOtp()" class="w-full py-2.5 text-xs font-bold text-slate-600 hover:text-[#0284c7] hover:bg-slate-50 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 border border-slate-200">
+              <i class="fa-solid fa-arrow-right-from-bracket rotate-180 text-[10px]"></i>
+              <span>تعديل البريد والبيانات ↩</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ================= CARD 4: FORGOT PASSWORD ================= -->
+      <div id="authForgotCard" class="space-y-3.5 hidden">
+        <form onsubmit="handleAuthForgotSubmit(event)" class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-4">
+          <div class="text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-xl text-[#0284c7] mb-2">
+              <i class="fa-solid fa-key"></i>
+            </div>
+            <h3 class="text-sm font-black text-slate-800">استعادة كلمة المرور</h3>
+            <p class="text-xs text-slate-500 mt-1">أدخل بريدك الإلكتروني المسجل وسنرسل لك تعليمات إعادة التعيين</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني <span class="text-rose-500">*</span></label>
+            <input required type="email" id="authForgotEmail" placeholder="name@example.com" class="w-full px-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] focus:outline-none transition font-mono dir-ltr text-left">
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#0284c7] to-[#0369a1] hover:from-[#0369a1] text-white font-black text-xs flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+            <i class="fa-regular fa-paper-plane"></i>
+            <span>إرسال رابط الاستعادة بالبريد ✉️</span>
+          </button>
+
+          <button type="button" onclick="switchAuthTab('login')" class="w-full py-2 text-center text-xs font-bold text-slate-500 hover:text-slate-800 transition cursor-pointer">
+            الرجوع لتسجيل الدخول
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- Responsive Adaptive App Shell (Phone Frame 448px) -->
+  <div id="mobileAppFrame" class="responsive-app-frame h-screen h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col bg-[#ffffff] sm:border-x border-[#bae6fd]/60 shadow-2xl relative transition-all duration-300">
+
+    <!-- ========================================================================= -->
+    <!-- TOP APP BAR                                                               -->
+    <!-- ========================================================================= -->
+    <header class="sticky top-0 z-40 shrink-0 bg-[#ffffff]/95 backdrop-blur border-b border-[#e2e8f0] px-3.5 sm:px-6 md:px-8 py-2.5 flex items-center justify-between shadow-xs">
+      
+      <!-- Church Branding (Interactive Church Selector) -->
+      <div onclick="openChurchSelectorModal()" class="flex items-center gap-2 cursor-pointer hover:opacity-90 active:scale-[0.98] transition group min-w-0 flex-1" title="اضغط لتغيير واختيار كنيستك">
+        <div id="topChurchLogoBox" class="app-topbar-action-btn bg-white shrink-0" title="لوجو الكنيسة">
+          <img id="topChurchLogoImg" src="" class="hidden w-full h-full object-cover rounded-full" alt="لوجو الكنيسة">
+          <div id="topChurchLogoSvg" class="w-full h-full flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="goldCleanChurch" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fffbeb" />
+                  <stop offset="35%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </linearGradient>
+                <filter id="softGlowChurch" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000000" flood-opacity="0.18"/>
+                </filter>
+              </defs>
+              <polygon points="16,23 27,27 27,23.5 16,19.5" fill="#38bdf8" opacity="0.4"/>
+              <polygon points="16,23 5,27 5,23.5 16,19.5" fill="#0284c7" opacity="0.55"/>
+              <polygon points="16,19.5 23,22.5 23,19 16,15.5" fill="#38bdf8" opacity="0.65"/>
+              <polygon points="16,19.5 9,22.5 9,19 16,15.5" fill="#0284c7" opacity="0.75"/>
+              <polygon points="16,15.5 19.5,17.5 19.5,14 16,11.5" fill="#7dd3fc" opacity="0.85"/>
+              <polygon points="16,15.5 12.5,17.5 12.5,14 16,11.5" fill="#0369a1"/>
+              <path d="M16 23.5 V11" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+              <g filter="url(#softGlowChurch)">
+                <rect x="14.8" y="5" width="2.4" height="18" rx="0.6" fill="url(#goldCleanChurch)"/>
+                <rect x="10" y="9.5" width="12" height="2.4" rx="0.6" fill="url(#goldCleanChurch)"/>
+                <circle cx="16" cy="10.7" r="0.8" fill="#ffffff"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1">
+            <h1 id="topChurchName" class="text-sm font-bold text-[#0369a1] leading-tight truncate">الكنيسة القبطية الأرثوذكسية</h1>
+            <span class="text-[10px] text-[#0284c7] font-bold shrink-0">▼</span>
+          </div>
+          <p id="topSubtitle" class="text-[11px] text-[#64748b] truncate">اضغط لاختيار كنيستك ومتابعتها ⛪</p>
+        </div>
+      </div>
+
+      <!-- Action Icons: Notifications Bell & Profile Avatar -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+
+        <!-- Role Badge for Church Owner -->
+        <button type="button" id="topRoleBadgeBtn" onclick="openProfileModal()" class="hidden items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-l from-amber-50 to-amber-100 border border-amber-300/80 text-amber-800 text-[10px] font-black shadow-2xs hover:scale-105 active:scale-95 transition cursor-pointer" title="لوحة إدارة الكنيسة">
+          <i class="fa-solid fa-crown text-amber-500 text-xs"></i>
+          <span>مسؤول الكنيسة</span>
+        </button>
+
+        <button type="button" id="btnOpenNotifications" onclick="openNotificationsModal()" class="app-topbar-action-btn text-slate-600 hover:text-[#0284c7] hover:bg-sky-50 text-sm" title="التنبيهات والإشعارات">
+          <i class="fa-solid fa-bell pointer-events-none"></i>
+          <span id="unreadNotifBadge" class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full border border-white pointer-events-none"></span>
+        </button>
+
+        <button onclick="openProfileModal()" class="app-topbar-action-btn bg-sky-50 hover:bg-sky-100 text-[#0284c7] border border-sky-200 shadow-2xs cursor-pointer transition active:scale-95 flex items-center justify-center overflow-hidden" id="userTopAvatar" title="حساب المستخدم والأسرة">
+          <i class="fa-solid fa-user text-sm text-[#0284c7]"></i>
+        </button>
+      </div>
+
+    </header>
+
+
+    <!-- MAIN SCROLLABLE CONTENT (5 INDEPENDENT TAB VIEWS) -->
+    <main id="appMainScrollArea" class="flex-1 overflow-y-auto overscroll-contain pb-24 sm:pb-28">
+<!-- ========================================================================= -->
+<!-- صفحة الطقوس والأسرار (SACRAMENTS VIEW - PLACEHOLDER FOR FUTURE MIGRATION)   -->
+<!-- ========================================================================= -->
+<section id="tab-sacraments" class="app-tab-page hidden px-4 pt-8 pb-4 space-y-4 text-center">
+  
+  <div class="max-w-sm mx-auto bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs space-y-4">
+    
+    <div class="w-16 h-16 rounded-3xl bg-sky-50 text-[#0284c7] flex items-center justify-center mx-auto text-2xl shadow-xs">
+      <i class="fa-solid fa-cross"></i>
+    </div>
+
+    <div class="space-y-1.5">
+      <h2 class="text-base font-black text-slate-900">الطقوس والأسرار الكنسية</h2>
+      <p class="text-xs text-slate-500 leading-relaxed">
+        تم ترك هذه الصفحة فارغة وفق طلبك، وسيتم نقل ميزات الأسرار والطقوس والصلوات من التطبيق القديم تدريجياً وبشكل منظم.
+      </p>
+    </div>
+
+    <div class="p-3 bg-slate-50 rounded-2xl border border-slate-100 text-[11px] text-slate-600 font-semibold">
+      <span>✨ قيد التطوير والتجهيز المستقبلي</span>
+    </div>
+
+    <button type="button" onclick="goToAppTab('home')" class="w-full py-2.5 rounded-xl bg-[#0284c7] text-white font-bold text-xs hover:bg-[#0369a1] transition shadow-xs cursor-pointer">
+      العودة للجدول اليومي
+    </button>
+
+  </div>
+
+</section>
+
+      <section id="tab-meetings" class="app-tab-page hidden px-4 pt-3 pb-0 space-y-3">
+        
+        <!-- شريط فلتر السن والمرحلة العمرية -->
+        <div class="chips-slider" id="meetingsAgeChips">
+          <div onclick="filterMeetingsAge('all', this)" class="chip active">الكل</div>
+          <div onclick="filterMeetingsAge('my', this)" class="chip" id="chipMyMeetings" title="عرض اجتماعاتي">
+            <i class="fa-solid fa-star text-[11px]"></i>
+            <span>اجتماعاتي</span>
+            <span id="meetingsMyBadge" class="chip-count-badge">0</span>
+          </div>
+          <div onclick="filterMeetingsAge('حضانة', this)" class="chip"><i class="fa-solid fa-baby ml-1"></i> حضانة</div>
+          <div onclick="filterMeetingsAge('1و2', this)" class="chip"><i class="fa-solid fa-seedling ml-1"></i> ١ و ٢ ابتدائي</div>
+          <div onclick="filterMeetingsAge('3و4', this)" class="chip"><i class="fa-solid fa-school ml-1"></i> ٣ و ٤ ابتدائي</div>
+          <div onclick="filterMeetingsAge('5و6', this)" class="chip"><i class="fa-solid fa-feather ml-1"></i> ٥ و ٦ ابتدائي</div>
+          <div onclick="filterMeetingsAge('إعدادي', this)" class="chip"><i class="fa-solid fa-wand-magic-sparkles ml-1"></i> إعدادي</div>
+          <div onclick="filterMeetingsAge('ثانوي', this)" class="chip"><i class="fa-solid fa-graduation-cap ml-1"></i> ثانوي</div>
+          <div onclick="filterMeetingsAge('شباب', this)" class="chip"><i class="fa-solid fa-shield-halved ml-1"></i> شباب وخريجين</div>
+          <div onclick="filterMeetingsAge('سيدات', this)" class="chip"><i class="fa-solid fa-dove ml-1"></i> سيدات وأسرة</div>
+          <div onclick="filterMeetingsAge('عام', this)" class="chip"><i class="fa-solid fa-scroll ml-1"></i> عام وشعب</div>
+        </div>
+
+        <!-- شريط البحث السريع وزر إضافة كرت للمالك (+) أسفل الفلاتر -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs sm:text-sm">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input 
+              type="text" 
+              id="meetingsSearchInput" 
+              oninput="handleMeetingsSearch(this.value)" 
+              placeholder="ابحث باسم الاجتماع، الخادم، أو الموضوع..." 
+              class="w-full bg-white text-slate-800 text-xs sm:text-sm rounded-xl pr-9 pl-9 py-2.5 border border-sky-200/80 focus:border-[#0284c7] focus:ring-2 focus:ring-sky-100 outline-none transition shadow-2xs placeholder:text-slate-400"
+            />
+            <button 
+              type="button" 
+              id="meetingsClearBtn" 
+              onclick="clearMeetingsSearch()" 
+              class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 text-[10px] flex items-center justify-center transition cursor-pointer"
+              title="مسح البحث"
+            >
+              ✕
+            </button>
+          </div>
+          <button 
+            type="button" 
+            id="ownerAddMeetingCardBtn" 
+            onclick="openOwnerMeetingEditor()" 
+            class="hidden shrink-0 w-10 h-10 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white flex items-center justify-center shadow-xs transition active:scale-95 cursor-pointer"
+            title="إضافة كرت اجتماع جديد"
+          >
+            <i class="fa-solid fa-plus text-base font-bold"></i>
+          </button>
+        </div>
+
+        <!-- حاوية كروت الاجتماعات التفاعلية النظيفة للمستخدم -->
+        <div id="meetingsCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- تعبأ ديناميكياً بدقة عبر renderMeetings() -->
+        </div>
+
+        <!-- حالة عدم وجود نتائج بحث أو فلتر -->
+        <div id="meetingsEmptyState" class="hidden"></div>
+
+      </section>
+
+      <section id="tab-home" class="app-tab-page space-y-3.5">
+        
+        <!-- Coptic Calendar & Liturgical Daily Ribbon (تحفة فنية كنسية متناسقة - اللوحة الثلاثية للطقس والتاريخ والصوم) -->
+        <div class="px-4 pt-2 pb-0.5">
+          <div onclick="showLiturgicalQuickInfo(event)" 
+               class="bg-white rounded-2xl p-1.5 sm:p-2 border border-slate-200/90 shadow-2xs grid grid-cols-3 gap-1.5 sm:gap-2 cursor-pointer group select-none transition-all duration-200 hover:border-slate-300"
+               title="انقر لعرض إشعار وتفاصيل طقس وتاريخ اليوم">
+            
+            <!-- ١. بطاقة اليوم القبطي (مطابقة لكروت التايم لاين والفلاتر) -->
+            <div class="bg-white hover:bg-slate-50/80 rounded-xl py-2 px-1 sm:py-2.5 sm:px-2 border border-slate-200/90 shadow-2xs flex items-center justify-center gap-2 transition-all">
+              <div class="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-xl bg-[#0284c7] text-white flex items-center justify-center shadow-xs shrink-0 transition-transform group-hover:scale-105">
+                <span id="copticTodayDayNum" style="font-family: 'Traditional Arabic', 'Arabic Typesetting', 'Amiri', serif;" class="font-black text-lg sm:text-xl leading-none text-white select-none pt-0.5">--</span>
+              </div>
+              <span id="copticTodayMonthName" class="font-black text-slate-800 group-hover:text-sky-900 text-[13px] sm:text-sm leading-tight truncate transition-colors">--</span>
+              <span id="copticTodayDate" class="sr-only">--</span>
+            </div>
+
+            <!-- ٢. بطاقة الطقس الكنسي (مطابقة لكروت التايم لاين والفلاتر) -->
+            <div class="bg-white hover:bg-slate-50/80 rounded-xl py-2 px-1 sm:py-2.5 sm:px-2 border border-slate-200/90 shadow-2xs flex items-center justify-center gap-2 transition-all">
+              <div id="copticTodayRiteIconBox" class="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-xl bg-[#0284c7] text-white flex items-center justify-center shadow-xs shrink-0 transition-transform group-hover:scale-105">
+                <svg class="w-4.5 h-4.5 sm:w-5 sm:h-5 text-white transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <!-- الصليب الكنسي أعلى القبة -->
+                  <path d="M12 2v3.5M9.8 3.5h4.4" stroke-width="2" stroke-linecap="round"/>
+                  <!-- قبة الكنيسة والأقواس القبطية -->
+                  <path d="M6 10c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5v10H6V10z" stroke-width="1.8" fill="currentColor" fill-opacity="0.2"/>
+                  <!-- الهيكل والمقصورة المركزية -->
+                  <path d="M10 20v-4.5a2 2 0 0 1 4 0V20" stroke-width="1.8" fill="currentColor" fill-opacity="0.35"/>
+                  <!-- قاعدة الهيكل -->
+                  <path d="M4 20h16" stroke-width="2" stroke-linecap="round"/>
+                  <!-- طاقة النور الكنسية -->
+                  <circle cx="12" cy="9.5" r="1.2" fill="currentColor"/>
+                </svg>
+              </div>
+              <span id="copticTodayRite" class="font-black text-slate-800 group-hover:text-sky-900 text-[13px] sm:text-sm leading-tight truncate transition-colors">سنوي</span>
+            </div>
+
+            <!-- ٣. بطاقة حالة الصوم (مطابقة لكروت التايم لاين والفلاتر) -->
+            <div class="bg-white hover:bg-slate-50/80 rounded-xl py-2 px-1 sm:py-2.5 sm:px-2 border border-slate-200/90 shadow-2xs flex items-center justify-center gap-2 transition-all">
+              <div id="copticTodayFastIconBox" class="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-xl bg-[#0284c7] text-white flex items-center justify-center shadow-xs shrink-0 transition-transform group-hover:scale-105">
+                <i id="copticTodayFastIcon" class="fa-solid fa-sun text-white text-xs sm:text-sm drop-shadow-2xs transition-transform group-hover:scale-110"></i>
+              </div>
+              <span id="copticTodayFastText" class="font-black text-slate-800 group-hover:text-sky-900 text-[13px] sm:text-sm leading-tight truncate transition-colors">فطار</span>
+            </div>
+
+          </div>
+          <script>
+            (function(){
+              try {
+                var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+                var MN = ['توت','بابه','هاتور','كيهك','طوبة','أمشير','برمهات','برمودة','بشنس','بؤونة','أبيب','مسرى','النسيء'];
+                var d = (window.DateSimulator ? window.DateSimulator.getCurrentDate() : new Date());
+                var y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+                var a = Math.floor((14 - m) / 12);
+                var yy = y + 4800 - a;
+                var mm = m + 12 * a - 3;
+                var jdn = day + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+                var count = jdn - 1824665;
+                var cYear = Math.floor((count - 1) / 365.25) + 1;
+                var startJdn = 1824665 + Math.floor((cYear - 1) * 365.25);
+                var dayYr = jdn - startJdn;
+                var cMonth = Math.min(13, Math.floor(dayYr / 30) + 1);
+                var cDay = (dayYr % 30) + 1;
+                var cDayAr = String(cDay).replace(/[0-9]/g, function(n){ return AR[n]; });
+                var cMonthName = MN[cMonth - 1] || 'بابه';
+                
+                var elDay = document.getElementById('copticTodayDayNum');
+                var elMonth = document.getElementById('copticTodayMonthName');
+                if (elDay) elDay.textContent = cDayAr;
+                if (elMonth) elMonth.textContent = cMonthName;
+              } catch(e){}
+            })();
+          </script>
+        </div>
+
+        <!-- Modern Spiritual Banner (Media Slider with Full Bleed & Ambient Modes) -->
+        <div class="px-4 pt-1 pb-1">
+          <div id="spiritualBanner" class="relative w-full max-w-4xl mx-auto aspect-video min-h-[185px] max-h-[250px] sm:max-h-[280px] rounded-2xl overflow-hidden shadow-sm bg-black select-none group modern-banner" onclick="handleBannerClick(event)" ontouchstart="handleBannerTouchStart(event)" ontouchend="handleBannerTouchEnd(event)" title="اضغط على اليمين أو اليسار للتنقل أو بالمنتصف للانتقال للخدمة">
+
+            <!-- ==================== 1. مساحة عرض الوسائط (Media Slider) ==================== -->
+            <div class="relative w-full h-full" id="bannerMediaSliderContainer">
+              <!-- Dynamically rendered by renderSpiritualBanners() -->
+            </div>
+
+            <!-- ==================== 2. طبقات التظليل لحماية العناصر (Gradient Overlays) ==================== -->
+            <!-- تدرج علوي هادئ لحماية أزرار التحكم -->
+            <div class="pointer-events-none absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-black/50 via-black/15 to-transparent z-10"></div>
+            
+            <!-- تدرج سفلي هادئ لحماية مؤشرات التنقل والنصوص السفلية -->
+            <div class="pointer-events-none absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-black/50 via-black/15 to-transparent z-10"></div>
+
+            <!-- ==================== 3. شريط التحكم العلوي (Top Controls) ==================== -->
+            <div class="absolute top-3 inset-x-3 sm:top-4 sm:inset-x-4 flex items-center justify-between z-20 pointer-events-none">
+              
+              <!-- الجانب الأيسر: أزرار التحكم الزجاجية الداكنة -->
+              <div class="flex items-center gap-2 pointer-events-auto">
+                <!-- زر عرض الحالات كقصة واتساب -->
+                <button 
+                  type="button"
+                  onclick="openBannerStoryView(currentBannerIdx, event)"
+                  class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all duration-200 active:scale-95 shadow-md cursor-pointer"
+                  title="عرض الحالات كقصة واتساب">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/>
+                    <polygon points="10,8 16,12 10,16" fill="currentColor"/>
+                  </svg>
+                </button>
+
+                <!-- زر المشاركة -->
+                <button 
+                  type="button"
+                  onclick="handleShare()"
+                  class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all duration-200 active:scale-95 shadow-md cursor-pointer"
+                  title="مشاركة">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                  </svg>
+                </button>
+              </div>
+
+            </div>
+
+            <!-- ==================== 4. مؤشرات التنقل السفلية (Pagination Dots) ==================== -->
+            <div class="banner-dots absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center gap-1.5 z-20 pointer-events-auto" id="bannerDotsContainer">
+              <button type="button" onclick="goToBannerSlide(0, event)" id="dot-banner-0" class="dot h-1.5 w-6 rounded-full bg-white transition-all duration-300 cursor-pointer shadow-xs active" title="آية اليوم"></button>
+              <button type="button" onclick="goToBannerSlide(1, event)" id="dot-banner-1" class="dot h-1.5 w-2 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300 cursor-pointer shadow-xs" title="سنكسار اليوم"></button>
+              <button type="button" onclick="goToBannerSlide(2, event)" id="dot-banner-2" class="dot h-1.5 w-2 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300 cursor-pointer shadow-xs" title="نهضة وإعلان كنسي"></button>
+              <button type="button" onclick="goToBannerSlide(3, event)" id="dot-banner-3" class="dot h-1.5 w-2 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300 cursor-pointer shadow-xs" title="رعاية وافتقاد"></button>
+            </div>
+
+            <!-- 5. شريط التقدم الزمني الدقيق للبنر (Time Progress Bar) -->
+            <div class="absolute bottom-0 inset-x-0 h-1 bg-white/10 z-30 overflow-hidden" id="bannerTimeProgressBarContainer">
+              <div id="bannerTimeProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-amber-300 to-sky-300 transition-all duration-100 ease-linear" style="width: 0%;"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Schedule Section: نمط التايم لاين وشريط الأيام -->
+        <div class="px-4 space-y-3.5">
+
+          <!-- شريط الأيام التفاعلي (يبدأ الأسبوع من الأحد إلى السبت مع تمييز اليوم الحالي في المنتصف) -->
+          <div class="days-strip" id="scheduleDaysStrip">
+            <!-- سيتم توليد أيام الأسبوع الحالي ديناميكياً وفورياً -->
+          </div>
+          <script>
+            (function() {
+              try {
+                var strip = document.getElementById('scheduleDaysStrip');
+                if (!strip) return;
+                var arabicDays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+                var realDate = (window.DateSimulator ? window.DateSimulator.getCurrentDate() : new Date());
+                var realDayName = arabicDays[realDate.getDay()];
+                var realDayNum = String(realDate.getDate());
+                var curr = new Date(realDate.getTime());
+                var firstDayOfWeek = new Date(curr);
+                firstDayOfWeek.setDate(curr.getDate() - curr.getDay());
+                var h = '';
+                for (var i = 0; i < 7; i++) {
+                  var d = new Date(firstDayOfWeek);
+                  d.setDate(firstDayOfWeek.getDate() + i);
+                  var dName = arabicDays[i];
+                  var dNum = String(d.getDate());
+                  var dKey = dName + '_' + dNum;
+                  var isoDate = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+                  var isToday = (d.toDateString() === realDate.toDateString());
+                  h += '<div onclick="filterScheduleDay(\'' + dName + '\', this, \'' + dNum + '\')" class="day-item ' + (isToday ? 'is-today active' : '') + '" data-day="' + dName + '" data-num="' + dNum + '" data-day-key="' + dKey + '" data-iso-date="' + isoDate + '"><span class="day-name">' + dName + '</span><strong class="day-num">' + dNum + '</strong></div>';
+                }
+                strip.innerHTML = h;
+                setTimeout(function() {
+                  var todayEl = strip.querySelector('.day-item.is-today');
+                  if (todayEl) {
+                    var elRect = todayEl.getBoundingClientRect();
+                    var contRect = strip.getBoundingClientRect();
+                    var delta = (elRect.left + elRect.width / 2) - (contRect.left + contRect.width / 2);
+                    strip.scrollBy({ left: delta, behavior: 'auto' });
+                  }
+                }, 10);
+              } catch(e) {}
+            })();
+          </script>
+
+          <!-- شريط الفئات التمريري (Scrollable Chips مع الأيقونات الجمالية أسفل شريط الأيام) -->
+          <div class="chips-slider">
+            <div onclick="filterScheduleCategory('all', this)" class="chip active flex items-center gap-1.5 cursor-pointer">
+              <span>الكل</span>
+            </div>
+            <div onclick="filterScheduleCategory('my_schedule', this)" class="chip flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-star text-[11px]"></i>
+              <span>جدولي</span>
+            </div>
+            <div onclick="filterScheduleCategory('liturgy', this)" class="chip flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-church text-[10px]"></i>
+              <span>قداسات</span>
+            </div>
+            <div onclick="filterScheduleCategory('meeting', this)" class="chip flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-users text-[10px]"></i>
+              <span>اجتماعات</span>
+            </div>
+            <div onclick="filterScheduleCategory('class', this)" class="chip flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-graduation-cap text-[10px]"></i>
+              <span>حصص</span>
+            </div>
+            <div onclick="filterScheduleCategory('vespers', this)" class="chip flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-fire text-[10px]"></i>
+              <span>عشيات</span>
+            </div>
+            <div onclick="filterScheduleCategory('tasbeha', this)" class="chip flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-moon text-[10px]"></i>
+              <span>تسبحة</span>
+            </div>
+          </div>
+
+          <!-- شريط البحث السريع بالاسم وزر تصدير PDF للمستخدم وزر إضافة كارت للمالك أسفل الفلاتر -->
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs sm:text-sm">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </span>
+              <input 
+                type="text" 
+                id="scheduleSearchInput" 
+                oninput="handleScheduleSearch(this.value)" 
+                placeholder="ابحث في جدول المواعيد، القداسات، الخدام..." 
+                class="w-full bg-white text-slate-800 text-xs sm:text-sm rounded-xl pr-9 pl-9 py-2.5 border border-sky-200/80 focus:border-[#0284c7] focus:ring-2 focus:ring-sky-100 outline-none transition shadow-2xs placeholder:text-slate-400"
+              />
+              <button 
+                type="button" 
+                id="scheduleClearBtn" 
+                onclick="clearScheduleSearch()" 
+                class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 text-[10px] flex items-center justify-center transition cursor-pointer"
+                title="مسح البحث"
+              >
+                ✕
+              </button>
+            </div>
+            <!-- زر تصدير PDF بجانب شريط البحث كما كان وبنفس اللون الأزرق الأساسي -->
+            <button 
+              type="button" 
+              id="scheduleExportPdfBtn" 
+              onclick="exportCurrentDaySchedulePdf()" 
+              class="shrink-0 w-10 h-10 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white flex items-center justify-center shadow-xs transition active:scale-95 cursor-pointer"
+              title="طباعة وتصدير كروت الجدول الظاهرة حالياً كملف PDF"
+            >
+              <i class="fa-solid fa-file-pdf text-base"></i>
+            </button>
+            <button 
+              type="button" 
+              id="ownerAddScheduleCardBtn" 
+              onclick="openOwnerScheduleEditorModal()" 
+              class="hidden shrink-0 w-10 h-10 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white flex items-center justify-center shadow-xs transition active:scale-95 cursor-pointer"
+              title="إضافة كارت موعد جديد للجدول"
+            >
+              <i class="fa-solid fa-plus text-base font-bold"></i>
+            </button>
+          </div>
+
+          <!-- خط الزمن (Timeline) -->
+          <div id="scheduleTimelineView" class="timeline">
+            <!-- سيتم تعبئتها ديناميكياً بدقة عبر renderScheduleTimeline() -->
+          </div>
+
+          <!-- حالة الفلتر الفارغ إذا لم توجد مواعيد للتصنيف المختار -->
+          <div id="scheduleEmptyState" class="hidden bg-white rounded-2xl p-6 text-center border border-dashed border-sky-200 shadow-2xs space-y-2">
+            <div class="w-12 h-12 mx-auto rounded-full bg-sky-50 text-2xl flex items-center justify-center border border-sky-100 shadow-2xs"><i class="fa-solid fa-dove"></i></div>
+            <h4 class="text-xs font-bold text-slate-700">لا توجد مواعيد لهذا التصنيف في هذا اليوم</h4>
+            <p class="text-[11px] text-slate-500">اختر يوماً أو تصنيفاً آخر، أو اضغط "الكل" لعرض جميع المواعيد.</p>
+          </div>
+
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- WHATSAPP STATUS / STORY FULLSCREEN VIEWER FOR BANNERS (تكبير البنر كحالة واتساب) -->
+        <!-- ========================================================================= -->
+        <div id="bannerStoryViewerModal" class="fixed inset-0 z-[999999] bg-black text-white hidden flex flex-col justify-between select-none overflow-hidden animate-in fade-in duration-200">
+          
+          <!-- Top Section: WhatsApp Story Progress Bars & Header -->
+          <div class="p-3 sm:p-4 space-y-2.5 z-20 bg-gradient-to-b from-black/80 via-black/40 to-transparent">
+            <!-- Story Progress Bars Container -->
+            <div id="storyProgressBarsContainer" class="flex items-center gap-1.5 w-full">
+              <!-- Dynamically populated via JS -->
+            </div>
+
+            <!-- Story Header (Church branding + Title + Close button) -->
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#0284c7] to-[#38bdf8] p-0.5 flex items-center justify-center">
+                  <div class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center text-xs text-amber-300 font-bold">
+                    ☦
+                  </div>
+                </div>
+                <div>
+                  <h4 id="storyViewerChurchTitle" class="text-xs font-bold text-white leading-tight">كنيسة السيدة العذراء ومارمرقس</h4>
+                  <span id="storyViewerTimeTag" class="text-[10px] text-slate-300">منذ قليل • حالة الكنيسة</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <!-- Share Button (أيقونة مشاركة كنمط واتساب بجوار زر الإغلاق) -->
+                <button type="button" onclick="shareCurrentStory(event)" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-xs transition active:scale-90 cursor-pointer" title="مشاركة">
+                  <i class="fa-solid fa-share-nodes text-xs"></i>
+                </button>
+                <!-- Close Button -->
+                <button type="button" onclick="closeBannerStoryView()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-sm transition active:scale-90 cursor-pointer" title="إغلاق">
+                  ✕
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Section: Main Story Display Area (With Left & Right Tap Zones) -->
+          <div class="flex-1 relative flex items-center justify-center p-2 sm:p-4 z-10 w-full max-w-md mx-auto" id="storyViewerMainArea">
+            
+            <!-- Left Tap Zone (In RTL, Left moves to NEXT Story) -->
+            <div onclick="goToNextStory()" class="absolute left-0 top-0 bottom-0 w-1/3 z-30 cursor-pointer" title="الحالة التالية"></div>
+
+            <!-- Right Tap Zone (In RTL, Right moves to PREVIOUS Story) -->
+            <div onclick="goToPrevStory()" class="absolute right-0 top-0 bottom-0 w-1/3 z-30 cursor-pointer" title="الحالة السابقة"></div>
+
+            <!-- Story Card Content Display -->
+            <div id="storyViewerCardContent" class="w-full h-full max-h-[82vh] rounded-3xl overflow-hidden shadow-2xl relative border border-white/20 transition-all duration-300 flex flex-col justify-between">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Bottom Section: Hint & Quick Action -->
+          <div class="p-4 text-center z-20 bg-gradient-to-t from-black/80 via-black/40 to-transparent space-y-2">
+            <p class="text-[11px] text-slate-300">
+              اضغط على اليمين أو اليسار للتنقل، أو اضغط مطولاً للإيقاف المؤقت
+            </p>
+          </div>
+
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- BANNER LIGHTBOX MODAL (نافذة التكبير المنبثقة للقطات الشاشة والصور)          -->
+        <!-- ========================================================================= -->
+        <div id="bannerLightboxModal" class="hidden fixed inset-0 z-[1000000] bg-black/95 backdrop-blur-md flex flex-col justify-between select-none animate-in fade-in duration-200" onclick="if(event.target === this) closeLightbox()">
+          
+          <!-- Top Bar -->
+          <div class="p-3 sm:p-4 bg-black/60 flex items-center justify-between text-white text-xs z-30">
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition active:scale-95 cursor-pointer" title="إغلاق">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+              <div>
+                <span id="bannerLightboxBadge" class="font-bold block text-sm">إعلان كنسي</span>
+                <span id="bannerLightboxSubtitle" class="text-[10.5px] text-slate-300 block">عرض كامل للصورة</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <a id="bannerLightboxDownloadBtn" href="#" download="church_banner.jpg" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition active:scale-95 cursor-pointer" title="تحميل">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              </a>
+              <button type="button" onclick="handleShare()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition active:scale-95 cursor-pointer" title="مشاركة">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main View Area (Ambient blur + Full image/video/card) -->
+          <div class="flex-1 relative flex items-center justify-center p-2 sm:p-4 overflow-hidden" id="bannerLightboxMainArea">
+            <div id="bannerLightboxAmbientBg" class="absolute inset-0 w-full h-full bg-cover bg-center blur-2xl scale-125 opacity-40 pointer-events-none"></div>
+            
+            <!-- Image Display -->
+            <img id="bannerLightboxImg" src="" alt="عرض مكبّر" class="relative z-10 max-h-[80vh] max-w-full object-contain rounded-xl shadow-2xl transition-transform duration-200">
+            
+            <!-- Video Display (if video) -->
+            <video id="bannerLightboxVideo" class="hidden relative z-10 max-h-[80vh] max-w-full rounded-xl shadow-2xl" controls playsinline></video>
+            
+            <!-- Text Card Display (if verse/reflection) -->
+            <div id="bannerLightboxCard" class="hidden relative z-10 max-w-lg w-full p-6 rounded-3xl bg-black/60 backdrop-blur-xl border border-white/20 text-center space-y-3 text-white shadow-2xl">
+              <div id="bannerLightboxCardTitle" class="text-base sm:text-lg font-bold"></div>
+              <div id="bannerLightboxCardRef" class="text-xs sm:text-sm text-sky-300 font-bold"></div>
+              <div id="bannerLightboxCardReflection" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Details Bar -->
+          <div id="bannerLightboxBottomBar" class="p-3 sm:p-4 bg-black/60 text-white text-center text-xs space-y-1">
+            <p id="bannerLightboxCaption" class="font-bold"></p>
+            <p id="bannerLightboxSubtext" class="text-[11px] text-slate-300"></p>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- LITURGICAL WEATHER NOTIFICATION MODAL (إشعار شريط الطقس والتقويم المتوازي)   -->
+        <!-- ========================================================================= -->
+        <div id="liturgicalNotificationModal" class="hidden fixed inset-0 z-[1000000] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto animate-in fade-in duration-200 select-none" onclick="if(event.target === this) closeLiturgicalNotification()">
+          <div class="bg-white rounded-2xl max-w-[290px] w-full shadow-2xl border border-sky-200 overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col">
+            
+            <!-- رأس الإشعار -->
+            <div class="px-3.5 py-2.5 bg-gradient-to-r from-[#0284c7] via-sky-600 to-[#0369a1] text-white flex items-center justify-between shadow-xs">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-white/20 backdrop-blur-xs text-white border border-white/30 flex items-center justify-center text-xs shadow-xs shrink-0">
+                  <i class="fa-solid fa-cloud-sun"></i>
+                </div>
+                <div>
+                  <h3 class="text-xs font-black text-white leading-tight">الطقس والتقويم اليومي</h3>
+                  <p class="text-[9.5px] text-sky-100 font-medium">الطقس الكنسي وحالة الصوم</p>
+                </div>
+              </div>
+              <button type="button" onclick="closeLiturgicalNotification()" class="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xs font-bold transition cursor-pointer active:scale-95" title="إغلاق">✕</button>
+            </div>
+
+            <!-- جسم الإشعار: صفوف متناسقة وواضحة بدون اقتطاع -->
+            <div class="p-3 space-y-2 text-slate-800 text-xs">
+              
+              <!-- ١. التاريخ الميلادي -->
+              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-100 shadow-2xs">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-6 h-6 rounded-lg bg-sky-500/15 text-[#0284c7] flex items-center justify-center text-[11px] font-bold shrink-0">
+                    <i class="fa-regular fa-calendar-check"></i>
+                  </span>
+                  <span class="text-[11px] font-bold text-slate-600">الميلادي:</span>
+                </div>
+                <div class="text-end min-w-0 flex-1">
+                  <span id="liturgicalModalGregorian" class="text-xs font-black text-slate-900 block truncate">--</span>
+                </div>
+              </div>
+
+              <!-- ٢. التاريخ القبطي -->
+              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-100 shadow-2xs">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-800 flex items-center justify-center text-xs font-black shrink-0 font-serif">
+                    ☦
+                  </span>
+                  <span class="text-[11px] font-bold text-amber-900">القبطي:</span>
+                </div>
+                <div class="text-end min-w-0 flex-1">
+                  <span id="liturgicalModalCoptic" class="text-xs font-black text-amber-950 block truncate">--</span>
+                </div>
+              </div>
+
+              <!-- ٣. نوع الطقس -->
+              <div id="liturgicalModalRiteCard" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-purple-50 border border-purple-100 shadow-2xs transition-colors">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span id="liturgicalModalRiteIconBox" class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-700 flex items-center justify-center text-[11px] font-bold shrink-0">
+                    <i class="fa-solid fa-church"></i>
+                  </span>
+                  <span class="text-[11px] font-bold text-purple-900">الطقس:</span>
+                </div>
+                <div class="text-end min-w-0 flex-1">
+                  <span id="liturgicalModalRite" class="text-xs font-black text-purple-950 block truncate">طقس سنوي</span>
+                </div>
+              </div>
+
+              <!-- ٤. حالة الصوم -->
+              <div id="liturgicalModalFastCard" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-100 shadow-2xs transition-colors">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span id="liturgicalModalFastIconBox" class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] font-bold shrink-0">
+                    <i id="liturgicalModalFastIcon" class="fa-solid fa-sun text-emerald-600"></i>
+                  </span>
+                  <span class="text-[11px] font-bold text-emerald-900">الصوم:</span>
+                </div>
+                <div class="text-end min-w-0 flex-1">
+                  <span id="liturgicalModalFast" class="text-xs font-black text-emerald-950 block truncate">فطار</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- زر الإغلاق السفلي -->
+            <div class="px-3 pb-3 pt-0.5">
+              <button 
+                type="button" 
+                onclick="closeLiturgicalNotification()" 
+                class="w-full py-1.5 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#0369a1] hover:from-[#0369a1] hover:to-[#075985] text-white font-bold text-xs shadow-xs transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                <span>حسناً</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- TIMELINE FULL DATE DETAILS MODAL (نافذة التاريخ الكامل عند الضغط المطول)     -->
+        <!-- ========================================================================= -->
+        <div id="timelineFullDateDetailsModal" class="hidden fixed inset-0 z-[999999] bg-slate-900/65 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto" onclick="if(event.target === this) closeFullDateDetailsModal()">
+          <div class="bg-white rounded-2xl max-w-[310px] sm:max-w-[330px] w-full max-h-[80vh] flex flex-col shadow-2xl border border-sky-200 overflow-hidden animate-in fade-in zoom-in duration-200">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 bg-gradient-to-r from-[#0284c7] via-sky-600 to-[#0369a1] text-white flex items-center justify-between shadow-xs">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-xs text-white border border-white/30 flex items-center justify-center font-black text-base shadow-xs shrink-0">
+                  <i class="fa-solid fa-calendar-day"></i>
+                </div>
+                <div>
+                  <h3 id="fullDateModalDayTitle" class="text-sm font-black text-white leading-tight">تفاصيل اليوم الكاملة</h3>
+                  <p class="text-[11px] text-sky-100 font-medium">التقويم الميلادي والقبطي والطقس الكنسي</p>
+                </div>
+              </div>
+              <button type="button" onclick="closeFullDateDetailsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xs font-bold transition cursor-pointer">✕</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-4 sm:p-5 space-y-3.5 text-slate-800 text-xs">
+              <!-- الميلادي -->
+              <div class="bg-sky-50/70 border border-sky-200/80 rounded-2xl p-3 flex items-start gap-3">
+                <span class="w-8 h-8 rounded-xl bg-sky-100 text-[#0284c7] flex items-center justify-center text-sm shrink-0 font-bold">
+                  <i class="fa-regular fa-calendar-check"></i>
+                </span>
+                <div class="space-y-0.5 flex-1">
+                  <span class="text-[10px] text-slate-500 font-bold block">التاريخ الميلادي:</span>
+                  <h4 id="fullDateModalGregorian" class="font-black text-sm text-slate-900 leading-snug">الأربعاء، ٧ أكتوبر ٢٠٢٦</h4>
+                </div>
+              </div>
+
+              <!-- القبطي -->
+              <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3 flex items-start gap-3">
+                <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-sm shrink-0 font-bold">
+                  ☦
+                </span>
+                <div class="space-y-0.5 flex-1">
+                  <span class="text-[10px] text-amber-800 font-bold block">التاريخ القبطي (تقويم الشهداء):</span>
+                  <h4 id="fullDateModalCoptic" class="font-black text-sm text-amber-950 leading-snug">--</h4>
+                  <p id="fullDateModalCommemoration" class="text-[11px] text-amber-900 font-medium pt-0.5 leading-relaxed">تذكار السنكسار والقراءات اليومية</p>
+                </div>
+              </div>
+
+              <!-- الطقس والصوم -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 space-y-1">
+                  <span class="text-[10px] text-slate-500 font-bold flex items-center gap-1">
+                    <i class="fa-solid fa-church text-sky-600"></i>
+                    <span>الطقس الكنسي:</span>
+                  </span>
+                  <span id="fullDateModalRite" class="text-xs font-black text-slate-800 block">سنوي</span>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 space-y-1">
+                  <span class="text-[10px] text-slate-500 font-bold flex items-center gap-1">
+                    <i class="fa-solid fa-utensils text-amber-600"></i>
+                    <span>حالة الصوم:</span>
+                  </span>
+                  <span id="fullDateModalFast" class="text-xs font-black text-slate-800 block">صوم الأربعاء والجمعة</span>
+                </div>
+              </div>
+
+              <!-- عدد المواعيد والخدمات -->
+              <div class="bg-gradient-to-r from-sky-50 via-white to-amber-50/50 border border-sky-100 rounded-2xl p-3 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-sky-100 text-[#0284c7] flex items-center justify-center text-xs font-bold">
+                    <i class="fa-solid fa-clock"></i>
+                  </span>
+                  <span class="text-xs font-bold text-slate-700">المواعيد المجدولة في هذا اليوم:</span>
+                </div>
+                <span id="fullDateModalEventsCount" class="text-xs font-black bg-[#0284c7] text-white px-2.5 py-1 rounded-full shadow-2xs">٣ مواعيد</span>
+              </div>
+
+              <!-- أزرار الإجراءات السفلية: تصدير PDF وإغلاق -->
+              <div class="pt-2 flex items-stretch gap-2">
+                <button 
+                  type="button" 
+                  onclick="closeFullDateDetailsModal()" 
+                  class="px-5 py-3 rounded-2xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs transition cursor-pointer active:scale-95 shrink-0"
+                >
+                  إغلاق
+                </button>
+
+                <button 
+                  type="button" 
+                  id="btnExportFullDateModalPdf"
+                  onclick="exportFullDateModalDayPdf()" 
+                  class="flex-1 py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white font-black text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <i class="fa-solid fa-file-pdf text-sm"></i>
+                  <span>طباعة وتصدير جدول اليوم (PDF)</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <section id="tab-classes" class="app-tab-page hidden px-4 pt-3 pb-0 space-y-3">
+        
+        <!-- شريط فلتر السن والمرحلة للحصص -->
+        <div class="chips-slider" id="classesAgeChips">
+          <div onclick="filterClassesAge('all', this)" class="chip active">الكل</div>
+          <div onclick="filterClassesAge('my', this)" class="chip" id="chipMyClasses" title="عرض حصصي">
+            <i class="fa-solid fa-star text-[11px]"></i>
+            <span>حصصي</span>
+            <span id="classesMyBadge" class="chip-count-badge">0</span>
+          </div>
+          <div onclick="filterClassesAge('حضانة', this)" class="chip"><i class="fa-solid fa-baby ml-1"></i> حضانة</div>
+          <div onclick="filterClassesAge('1و2', this)" class="chip"><i class="fa-solid fa-seedling ml-1"></i> ١ و ٢ ابتدائي</div>
+          <div onclick="filterClassesAge('3و4', this)" class="chip"><i class="fa-solid fa-school ml-1"></i> ٣ و ٤ ابتدائي</div>
+          <div onclick="filterClassesAge('5و6', this)" class="chip"><i class="fa-solid fa-feather ml-1"></i> ٥ و ٦ ابتدائي</div>
+          <div onclick="filterClassesAge('إعدادي', this)" class="chip"><i class="fa-solid fa-wand-magic-sparkles ml-1"></i> إعدادي</div>
+          <div onclick="filterClassesAge('ثانوي', this)" class="chip"><i class="fa-solid fa-graduation-cap"></i> ثانوي</div>
+          <div onclick="filterClassesAge('شباب', this)" class="chip"><i class="fa-solid fa-shield-halved ml-1"></i> شباب وخريجين</div>
+          <div onclick="filterClassesAge('سيدات', this)" class="chip"><i class="fa-solid fa-dove ml-1"></i> سيدات وأسرة</div>
+          <div onclick="filterClassesAge('عام', this)" class="chip"><i class="fa-solid fa-scroll ml-1"></i> عام</div>
+        </div>
+
+        <!-- شريط البحث السريع وزر إضافة كرت للمالك (+) أسفل الفلاتر -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs sm:text-sm">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input 
+              type="text" 
+              id="classesSearchInput" 
+              oninput="handleClassesSearch(this.value)" 
+              placeholder="ابحث باسم الحصة، المعلم، أو المادة..." 
+              class="w-full bg-white text-slate-800 text-xs sm:text-sm rounded-xl pr-9 pl-9 py-2.5 border border-sky-200/80 focus:border-[#0284c7] focus:ring-2 focus:ring-sky-100 outline-none transition shadow-2xs placeholder:text-slate-400"
+            />
+            <button 
+              type="button" 
+              id="classesClearBtn" 
+              onclick="clearClassesSearch()" 
+              class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 text-[10px] flex items-center justify-center transition cursor-pointer"
+              title="مسح البحث"
+            >
+              ✕
+            </button>
+          </div>
+          <button 
+            type="button" 
+            id="ownerAddClassCardBtn" 
+            onclick="openOwnerClassEditor()" 
+            class="hidden shrink-0 w-10 h-10 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white flex items-center justify-center shadow-xs transition active:scale-95 cursor-pointer"
+            title="إضافة كارت حصة جديد"
+          >
+            <i class="fa-solid fa-plus text-base font-bold"></i>
+          </button>
+        </div>
+
+        <!-- حاوية كروت الحصص التفاعلية النظيفة للمستخدم -->
+        <div id="classesCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- تعبأ ديناميكياً بدقة عبر renderClasses() -->
+        </div>
+
+        <!-- حالة عدم وجود نتائج بحث أو فلتر -->
+        <div id="classesEmptyState" class="hidden"></div>
+      </section>
+
+<!-- ========================================================================= -->
+<!-- صفحة الخدمات والأنشطة (SERVICES VIEW - PLACEHOLDER FOR FUTURE MIGRATION)   -->
+<!-- ========================================================================= -->
+<section id="tab-services" class="app-tab-page hidden px-4 pt-8 pb-4 space-y-4 text-center">
+  
+  <div class="max-w-sm mx-auto bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs space-y-4">
+    
+    <div class="w-16 h-16 rounded-3xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto text-2xl shadow-xs">
+      <i class="fa-solid fa-hands-holding-child"></i>
+    </div>
+
+    <div class="space-y-1.5">
+      <h2 class="text-base font-black text-slate-900">الخدمات والأنشطة العامة</h2>
+      <p class="text-xs text-slate-500 leading-relaxed">
+        تم ترك هذه الصفحة فارغة وفق طلبك، وسيتم نقل ميزات الافتقاد ومكتبة القراءات والخدمات العامة لاحقاً بالتدريج.
+      </p>
+    </div>
+
+    <div class="p-3 bg-slate-50 rounded-2xl border border-slate-100 text-[11px] text-slate-600 font-semibold">
+      <span>✨ قيد التطوير والتجهيز المستقبلي</span>
+    </div>
+
+    <button type="button" onclick="goToAppTab('home')" class="w-full py-2.5 rounded-xl bg-[#0284c7] text-white font-bold text-xs hover:bg-[#0369a1] transition shadow-xs cursor-pointer">
+      العودة للجدول اليومي
+    </button>
+
+  </div>
+
+</section>
+
+    </main>
+
+    <nav id="appBottomNav" class="fixed bottom-0 left-0 right-0 mx-auto responsive-app-frame bg-white/95 backdrop-blur border-t border-[#bae6fd] py-1.5 px-0 sm:px-2 z-40 flex items-center justify-between text-[9.5px] sm:text-xs font-bold text-[#64748b] shadow-lg select-none transition-all duration-300">
+      <!-- 1. الأسرار -->
+      <button onclick="goToAppTab('sacraments')" id="navTab-sacraments" class="flex-1 flex flex-col items-center gap-1 hover:text-[#0284c7] transition min-w-0 py-1">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="text-[9.5px] sm:text-xs leading-tight text-center">الأسرار</span>
+      </button>
+
+      <!-- 2. الاجتماعات -->
+      <button onclick="goToAppTab('meetings')" id="navTab-meetings" class="flex-1 flex flex-col items-center gap-1 hover:text-[#0284c7] transition min-w-0 py-1">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="text-[9.5px] sm:text-xs leading-tight text-center">الاجتماعات</span>
+      </button>
+
+      <!-- 3. Center Elevated Home (الرئيسية - هوية الشعب النقية) -->
+      <div onclick="goToAppTab('home')" class="flex-1 flex flex-col items-center justify-center -mt-5 min-w-0 cursor-pointer select-none">
+        <button type="button" onclick="goToAppTab('home')" id="navTab-home" class="w-12 h-12 rounded-full bg-white text-[#0284c7] p-2 shadow-lg flex items-center justify-center transition active:scale-95 ring-4 ring-sky-100/90 border border-sky-200 cursor-pointer" title="الرئيسية (حجر الزاوية الكنسي)">
+          <div class="w-full h-full rounded-full flex items-center justify-center">
+            <svg class="w-full h-full" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="navHome_parishioner_grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="35%" stop-color="#7dd3fc"/>
+                  <stop offset="100%" stop-color="#0284c7"/>
+                </linearGradient>
+                <filter id="softGlowNavHomeUser" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000000" flood-opacity="0.18"/>
+                </filter>
+              </defs>
+              <polygon points="16,23 27,27 27,23.5 16,19.5" fill="#93c5fd" opacity="0.45"/>
+              <polygon points="16,23 5,27 5,23.5 16,19.5" fill="#0284c7" opacity="0.6"/>
+              <polygon points="16,19.5 23,22.5 23,19 16,15.5" fill="#60a5fa" opacity="0.7"/>
+              <polygon points="16,19.5 9,22.5 9,19 16,15.5" fill="#0369a1" opacity="0.8"/>
+              <polygon points="16,15.5 19.5,17.5 19.5,14 16,11.5" fill="#bae6fd" opacity="0.9"/>
+              <polygon points="16,15.5 12.5,17.5 12.5,14 16,11.5" fill="#0284c7"/>
+              <path d="M16 23.5 V11" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+              <g filter="url(#softGlowNavHomeUser)">
+                <rect x="14.8" y="5" width="2.4" height="18" rx="0.6" fill="url(#navHome_parishioner_grad)" stroke="#bae6fd" stroke-width="0.3"/>
+                <rect x="10" y="9.5" width="12" height="2.4" rx="0.6" fill="url(#navHome_parishioner_grad)" stroke="#bae6fd" stroke-width="0.3"/>
+                <circle cx="16" cy="10.7" r="0.8" fill="#ffffff"/>
+              </g>
+            </svg>
+          </div>
+        </button>
+        <span class="text-[9.5px] sm:text-xs font-bold text-[#0284c7] mt-1 text-center pointer-events-none transition">الرئيسية</span>
+      </div>
+
+      <!-- 4. الحصص -->
+      <button onclick="goToAppTab('classes')" id="navTab-classes" class="flex-1 flex flex-col items-center gap-1 hover:text-[#0284c7] transition min-w-0 py-1">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+        <span class="text-[9.5px] sm:text-xs leading-tight text-center">الحصص</span>
+      </button>
+
+      <!-- 5. الخدمات -->
+      <button onclick="goToAppTab('services')" id="navTab-services" class="flex-1 flex flex-col items-center gap-1 hover:text-[#0284c7] transition relative min-w-0 py-1">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        <span class="text-[9.5px] sm:text-xs leading-tight text-center">الخدمات</span>
+        <span id="navTab-services-dot" class="absolute top-0 right-3 w-2 h-2 bg-[#0284c7] rounded-full"></span>
+      </button>
+    </nav>
+
+
+    </div> <!-- End of #mobileAppFrame -->
+
+    <!-- CHURCH SELECTOR MODAL (MULTI-CHURCH PLATFORM SUPPORT) -->
+    <div id="churchSelectorModal" onclick="if(event.target === this) closeChurchSelectorModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4 transition-all duration-300">
+      <div class="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-sm max-h-[85vh] flex flex-col p-4 text-[#0f172a] shadow-2xl space-y-3">
+        <!-- Mobile Sheet Drag Handle -->
+        <div class="w-12 h-1 bg-slate-300 rounded-full mx-auto -mt-1 mb-1 sm:hidden"></div>
+
+        <div class="flex items-center justify-between border-b border-[#f1f5f9] pb-2 shrink-0">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-sky-100 text-[#0284c7] flex items-center justify-center text-sm"><i class="fa-solid fa-church"></i></div>
+            <div>
+              <h3 class="text-sm font-bold text-[#0369a1]">اختيار كنيستك القبطية</h3>
+              <p class="text-[10px] text-[#64748b]">اختر كنيستك لمتابعة مواعيدها وخدماتها</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeChurchSelectorModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-black font-bold text-sm flex items-center justify-center transition active:scale-95" title="إغلاق">✕</button>
+        </div>
+
+        <div class="shrink-0">
+          <input id="churchSearchInput" oninput="filterChurchesList()" type="text" placeholder="ابحث باسم الكنيسة أو المنطقة (مثل: شبرا، الإسكندرية...)" class="w-full text-xs px-3 py-2 rounded-xl bg-[#f8fafc] border border-[#bae6fd] focus:outline-hidden text-[#0f172a]">
+        </div>
+
+        <div id="churchesListScroll" class="overflow-y-auto space-y-2 flex-1 pr-1 text-xs">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="pt-2 border-t border-[#f1f5f9] shrink-0">
+          <button type="button" onclick="openChurchVerificationModal()" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-sky-600 to-[#0284c7] hover:from-sky-700 hover:to-[#0369a1] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition cursor-pointer">
+            <i class="fa-solid fa-church"></i>
+            <span>تسجيل واعتماد كنيسة جديدة (خاص بالمسؤولين والكهنة) 🏛️</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: نموذج التحقق الرسمي لإنشاء واعتماد كنيسة جديدة وتفعيل حساب المالك -->
+    <div id="churchRegistrationVerificationModal" onclick="if(event.target === this) closeChurchVerificationModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-[9999999] hidden flex items-center justify-center p-3 select-none">
+      <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] flex flex-col shadow-2xl border border-sky-100 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-[#0369a1] to-[#0284c7] text-white p-4 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center text-lg">
+              🏛️
+            </div>
+            <div>
+              <h3 class="text-sm font-black">تسجيل واعتماد كنيسة جديدة</h3>
+              <p class="text-[10px] text-sky-100">نموذج التحقق من صفة المسؤول وتفعيل حساب المالك 👑</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeChurchVerificationModal()" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xs transition cursor-pointer">✕</button>
+        </div>
+
+        <!-- Form Body -->
+        <form onsubmit="submitChurchVerification(event)" class="p-4 overflow-y-auto space-y-3.5 text-xs flex-1">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">اسم الكنيسة بالكامل <span class="text-rose-500">*</span></label>
+            <input required type="text" id="verifyChurchNameInput" placeholder="مثال: كنيسة رئيس الملائكة ميخائيل" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none text-xs">
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">الإيبارشية / المدينة <span class="text-rose-500">*</span></label>
+            <input required type="text" id="verifyChurchDioceseInput" placeholder="مثال: إيبارشية حلوان والمعصرة، القاهرة" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none text-xs">
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">عنوان ومقر الكنيسة <span class="text-rose-500">*</span></label>
+            <input required type="text" id="verifyChurchAddressInput" placeholder="مثال: شارع الكنيسة الرئيسي، حدائق حلوان" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none text-xs">
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">صفة المسؤول الكنسي ومصدر التفويض <span class="text-rose-500">*</span></label>
+            <select required id="verifyChurchRoleSelect" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none text-xs font-semibold">
+              <option value="priest">كاهن ومسؤول الكنيسة (Father / Parish Priest)</option>
+              <option value="general_servant">أمين عام الخدمة الكنسية (General Sunday School Coordinator)</option>
+              <option value="authorized_coordinator">منسق مفوض رسمياً لإدارة المنظومة التقنية بالكنيسة</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">رقم هاتف المسؤول للتأكيد والتواصل <span class="text-rose-500">*</span></label>
+            <input required type="tel" id="verifyChurchPhoneInput" placeholder="01xxxxxxxxx (رقم الهاتف المسجل)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none text-xs font-mono">
+          </div>
+
+          <!-- Pledge Checkbox -->
+          <div class="p-3 bg-amber-50 rounded-2xl border border-amber-200/80 space-y-2">
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input required type="checkbox" id="verifyChurchPledgeCheck" class="mt-0.5 rounded text-[#0284c7] focus:ring-[#0284c7]">
+              <span class="text-[11px] text-amber-900 leading-relaxed font-semibold">
+                أقر بصفتي مسؤولاً ومفوضاً عن هذه الكنيسة، وأتحمل مسؤولية إدارة حساب المالك، نشر الجداول، وتعيين الكهنة والخدام المعتمدين.
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-2xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-black text-xs flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+            <i class="fa-solid fa-crown text-amber-300"></i>
+            <span>تأكيد التحقق واعتماد الكنيسة وتفعيل حساب المالك 👑</span>
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+
+    <section id="fullWhatsAppChatView" class="fixed inset-0 z-[999999] bg-[#efeae2] flex flex-col hidden responsive-app-frame sm:border-x border-slate-300 shadow-2xl">
+      
+      <!-- WhatsApp Custom Header (Modern WhatsApp Brand Green) -->
+      <header class="bg-[#008069] text-white px-3 py-2.5 flex items-center justify-between shadow select-none relative z-30">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <button onclick="closeWhatsAppChat()" class="p-1 -mr-1 rounded-full hover:bg-white/10 text-white flex items-center gap-0.5">
+            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            <div class="relative w-8 h-8 rounded-full overflow-hidden border border-white/40 shadow-xs flex-shrink-0" id="waAvatarContainer">
+              <span id="waAvatar" class="w-full h-full bg-[#800020] text-white flex items-center justify-center text-sm font-bold">✝️</span>
+            </div>
+          </button>
+
+          <div class="min-w-0 leading-tight cursor-pointer pr-1" onclick="openContactInfoModal()">
+            <h3 id="waTitle" class="text-[13px] font-bold truncate">أبونا أنطونيوس</h3>
+            <p id="waStatus" class="text-[10px] text-emerald-100 truncate flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+              <span>متصل الآن</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Header Actions: Video Call, Audio Call, Menu -->
+        <div class="flex items-center gap-0.5 text-white">
+          <button id="waBtnVideoCall" onclick="startWhatsAppCall('video')" class="p-2 hover:bg-black/10 rounded-full transition active:scale-95" title="مكالمة فيديو">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </button>
+          <button id="waBtnAudioCall" onclick="startWhatsAppCall('audio')" class="p-2 hover:bg-black/10 rounded-full transition active:scale-95" title="مكالمة صوتية">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </button>
+          
+          <div class="relative">
+            <button onclick="toggleWaMenu()" class="p-2 hover:bg-black/10 rounded-full transition active:scale-95" title="خيارات إضافية">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg>
+            </button>
+            <!-- Dropdown Menu -->
+            <div id="waHeaderDropdown" class="hidden absolute left-0 top-10 w-44 bg-white text-slate-800 rounded-xl shadow-xl border border-slate-200 py-1.5 text-xs z-50 animate-fade-in font-medium">
+              <button onclick="openContactInfoModal(); toggleWaMenu()" class="w-full text-right px-3 py-2 hover:bg-slate-50 flex items-center gap-2"><span>👤</span><span>معلومات جهة الاتصال</span></button>
+              <button onclick="showCustomToast('البحث مفعل في المحادثة 🔍'); toggleWaMenu()" class="w-full text-right px-3 py-2 hover:bg-slate-50 flex items-center gap-2"><span>🔍</span><span>البحث في الرسائل</span></button>
+              <button onclick="toggleMuteInsideChat(); toggleWaMenu()" class="w-full text-right px-3 py-2 hover:bg-slate-50 flex items-center gap-2"><span id="waMenuMuteIcon">🔔</span><span id="waMenuMuteText">كتم الإشعارات</span></button>
+              <button onclick="clearCurrentChatMessages(); toggleWaMenu()" class="w-full text-right px-3 py-2 hover:bg-slate-50 text-rose-600 flex items-center gap-2"><span>🗑️</span><span>مسح الرسائل</span></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PINNED MESSAGE BANNER (WhatsApp Interactive Top Pin) -->
+      <div id="waPinnedBanner" onclick="scrollToPinnedMessage()" class="cursor-pointer bg-[#f0f2f5] hover:bg-[#e4e7eb] border-b border-[#e2e8f0] px-3 py-1.5 flex items-center justify-between text-xs text-[#0f172a] shadow-xs relative z-20 transition">
+        <div class="flex items-center gap-2 truncate min-w-0">
+          <span class="text-amber-500 font-bold shrink-0 flex items-center gap-1">
+            <span>📌</span>
+            <span class="text-[11px]">رسالة مثبتة:</span>
+          </span>
+          <span id="waPinnedText" class="truncate text-[11px] text-[#475569] font-medium">مواعيد نهضة عيد الصليب والعشيات تبدأ السبت ٦:٠٠ م</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-[10px] text-[#00a884] font-bold hover:underline">انتقال</span>
+          <button onclick="event.stopPropagation(); unpinCurrentPinnedMessage()" class="text-[11px] text-slate-400 hover:text-rose-600 transition p-0.5 rounded" title="إلغاء التثبيت">✕</button>
+        </div>
+      </div>
+
+      <!-- Hidden Native File Inputs for Genuine Attachments -->
+      <input type="file" id="waRealFileInputPhoto" accept="image/*" class="hidden" onchange="handleRealFileSelected(this, 'photo')">
+      <input type="file" id="waRealFileInputDoc" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" class="hidden" onchange="handleRealFileSelected(this, 'document')">
+      <input type="file" id="waRealFileInputAudio" accept="audio/*" class="hidden" onchange="handleRealFileSelected(this, 'audio')">
+
+      <!-- Messages Body -->
+      <div id="waChatScrollArea" onclick="closeAllFloatingPopups()" class="flex-1 overflow-y-auto p-3 space-y-1 wa-bg-light text-xs relative select-text">
+        <div id="waMessageBubblesList" class="space-y-2"></div>
+      </div>
+
+      <!-- Floating Quick Reaction Bar (Authentic WhatsApp Style) -->
+      <div id="waFloatingReactionPill" class="hidden fixed z-[1000000] bg-white/98 backdrop-blur-md rounded-full px-2 py-1 shadow-2xl border border-slate-200/90 reaction-bar-popup flex items-center gap-1 text-2xl select-none" onclick="event.stopPropagation()">
+        <!-- Standard WhatsApp Reactions -->
+        <button data-reaction="👍" onclick="applyReaction('👍')" class="wa-reaction-btn w-9 h-9 rounded-full flex items-center justify-center hover:scale-130 active:scale-95 transition-transform p-0 leading-none" title="إعجاب">👍</button>
+        <button data-reaction="❤️" onclick="applyReaction('❤️')" class="wa-reaction-btn w-9 h-9 rounded-full flex items-center justify-center hover:scale-130 active:scale-95 transition-transform p-0 leading-none" title="قلب">❤️</button>
+        <button data-reaction="😂" onclick="applyReaction('😂')" class="wa-reaction-btn w-9 h-9 rounded-full flex items-center justify-center hover:scale-130 active:scale-95 transition-transform p-0 leading-none" title="ابتسامة">😂</button>
+        <button data-reaction="😮" onclick="applyReaction('😮')" class="wa-reaction-btn w-9 h-9 rounded-full flex items-center justify-center hover:scale-130 active:scale-95 transition-transform p-0 leading-none" title="انبهار">😮</button>
+        <button data-reaction="😢" onclick="applyReaction('😢')" class="wa-reaction-btn w-9 h-9 rounded-full flex items-center justify-center hover:scale-130 active:scale-95 transition-transform p-0 leading-none" title="حزن">😢</button>
+        <button data-reaction="🙏" onclick="applyReaction('🙏')" class="wa-reaction-btn w-9 h-9 rounded-full flex items-center justify-center hover:scale-130 active:scale-95 transition-transform p-0 leading-none" title="توسل وصلاة">🙏</button>
+        
+        <!-- Plus Button (Opens Stickers & Emoji Drawer) -->
+        <button onclick="openStickerDrawerFromReaction()" class="w-8 h-8 rounded-full hover:bg-slate-100 active:scale-95 flex items-center justify-center text-slate-500 hover:text-slate-800 transition cursor-pointer" title="المزيد من التعبيرات والرموز الكنسية">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+        </button>
+
+        <span class="w-[1px] h-5 bg-slate-200 mx-0.5"></span>
+
+        <!-- More Options Button (Triggers Actions Modal) -->
+        <button onclick="openMessageActionsModal(selectedActiveMessageIndex, event)" class="w-7 h-7 rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center text-sm font-black transition cursor-pointer" title="خيارات إضافية (تعديل، تثبيت، حذف...)">
+          ⋮
+        </button>
+      </div>
+
+      <!-- Quoted Reply Preview Bar (Slide-in) -->
+      <div id="waReplyPreviewBox" class="hidden bg-[#f0f2f5] border-t border-[#e2e8f0] px-3 py-2 flex items-center justify-between transition-all relative z-20">
+        <div class="flex items-center gap-2 min-w-0 border-r-4 border-[#00a884] pr-2">
+          <div class="min-w-0">
+            <span id="waReplySender" class="text-[11px] font-bold text-[#00a884] block truncate">أبونا أنطونيوس</span>
+            <span id="waReplyText" class="text-xs text-slate-600 block truncate">نص الرسالة المقتبسة...</span>
+          </div>
+        </div>
+        <button onclick="cancelReplyMessage()" class="text-slate-400 hover:text-slate-700 p-1 text-sm font-bold">✕</button>
+      </div>
+
+      <!-- Edit Message Preview Bar (WhatsApp Edit Mode) -->
+      <div id="waEditPreviewBox" class="hidden bg-[#fefce8] border-t border-amber-200 px-3 py-2 flex items-center justify-between transition-all relative z-20">
+        <div class="flex items-center gap-2 min-w-0 border-r-4 border-amber-500 pr-2">
+          <span class="text-base text-amber-600">✏️</span>
+          <div class="min-w-0">
+            <span class="text-[11px] font-bold text-amber-700 block">تعديل الرسالة</span>
+            <span id="waEditTextPreview" class="text-xs text-amber-900/80 block truncate">...</span>
+          </div>
+        </div>
+        <button onclick="cancelEditMessage()" class="text-slate-400 hover:text-slate-700 p-1 text-sm font-bold" title="إلغاء التعديل">✕</button>
+      </div>
+
+      <!-- Comprehensive Coptic Emojis & Stickers Drawer -->
+      <div id="waStickerDrawer" class="bg-white border-t border-[#e2e8f0] hidden transition-all relative z-20 shadow-xl max-h-64 flex flex-col">
+        <!-- Tabs Header -->
+        <div class="flex items-center border-b border-slate-200 text-xs font-bold px-2 pt-1.5 gap-1 overflow-x-auto shrink-0 bg-slate-50">
+          <button id="waStickerTab-1" onclick="switchStickerTab(1)" class="px-3 py-1.5 border-b-2 border-[#00a884] text-[#00a884] whitespace-nowrap">✝️ رموز كنسية</button>
+          <button id="waStickerTab-2" onclick="switchStickerTab(2)" class="px-3 py-1.5 text-slate-500 hover:text-slate-800 whitespace-nowrap">🕊️ صلوات وبركات</button>
+          <button id="waStickerTab-3" onclick="switchStickerTab(3)" class="px-3 py-1.5 text-slate-500 hover:text-slate-800 whitespace-nowrap">😀 إيموجي</button>
+        </div>
+        
+        <!-- Tab 1: Coptic Church Emojis & Liturgical Symbols Grid -->
+        <div id="waStickerContent-1" class="p-3 overflow-y-auto">
+          <p class="text-[10px] text-slate-400 font-bold mb-2">إيموجي كنسية وطقسية (اضغط للإدراج في النص):</p>
+          <div class="grid grid-cols-8 gap-2 text-2xl text-center">
+            <button onclick="insertEmojiToInput('✝️')" title="صليب قبطي" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">✝️</button>
+            <button onclick="insertEmojiToInput('🕊️')" title="حمامة الروح القدس" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🕊️</button>
+            <button onclick="insertEmojiToInput('🕯️')" title="شمعة صلاة ونذور" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🕯️</button>
+            <button onclick="insertEmojiToInput('⛪')" title="الكنيسة بيت الله" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">⛪</button>
+            <button onclick="insertEmojiToInput('🍷')" title="عصير الكرمة وسر الإفخارستيا" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🍷</button>
+            <button onclick="insertEmojiToInput('🍞')" title="الحمل القربان المقدس" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🍞</button>
+            <button onclick="insertEmojiToInput('📖')" title="الكتاب المقدس والقطمارس" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">📖</button>
+            <button onclick="insertEmojiToInput('🔔')" title="أجراس الكنيسة" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🔔</button>
+            <button onclick="insertEmojiToInput('👑')" title="إكليل الزيجة والتاج الملوكي" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">👑</button>
+            <button onclick="insertEmojiToInput('💧')" title="ماء المعمودية واللقان" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">💧</button>
+            <button onclick="insertEmojiToInput('🌿')" title="سعف الشعانين والزيتون" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🌿</button>
+            <button onclick="insertEmojiToInput('🪔')" title="قنديل الزيت ومسحة المرضى" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🪔</button>
+            <button onclick="insertEmojiToInput('📿')" title="مسبحة الصلاة السهمية" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">📿</button>
+            <button onclick="insertEmojiToInput('🏺')" title="قارورة الميرون المقدس" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🏺</button>
+            <button onclick="insertEmojiToInput('🌾')" title="سنبلة القمح والبركة" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🌾</button>
+            <button onclick="insertEmojiToInput('🌟')" title="نجم المشرق" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🌟</button>
+            <button onclick="insertEmojiToInput('🛐')" title="موضع السجود والصلاة" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🛐</button>
+            <button onclick="insertEmojiToInput('🙏')" title="يدي التوسل والصلاة" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🙏</button>
+            <button onclick="insertEmojiToInput('🤍')" title="قلب نقي طاهر" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🤍</button>
+            <button onclick="insertEmojiToInput('🪽')" title="أجنحة الملائكة والسيرافيم" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🪽</button>
+            <button onclick="insertEmojiToInput('⚜️')" title="زهرة النقاء الملوكية" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">⚜️</button>
+            <button onclick="insertEmojiToInput('☀️')" title="شمس البر" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">☀️</button>
+            <button onclick="insertEmojiToInput('✨')" title="نور وبهاء سماوي" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">✨</button>
+            <button onclick="insertEmojiToInput('🌴')" title="الصديق كالنخلة يزهو" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🌴</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Coptic Prayers & Liturgical Greetings -->
+        <div id="waStickerContent-2" class="p-3 hidden overflow-y-auto space-y-2">
+          <p class="text-[10px] text-slate-400 font-bold mb-1">اضغط لإرسال العبارة والبركة فوراً:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-right">
+            <button onclick="sendSticker('🕊️ سلام المسيح الذي يفوق كل عقل يحفظ قلوبكم')" class="text-right p-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-bold text-sky-900 transition flex items-center gap-2"><span>🕊️</span><span>سلام المسيح الذي يفوق كل عقل</span></button>
+            <button onclick="sendSticker('🙏 اذكرني يا أبي في صلواتك وذبيحة القداس')" class="text-right p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-900 transition flex items-center gap-2"><span>🙏</span><span>اذكرني يا أبي في صلواتك وقداسك</span></button>
+            <button onclick="sendSticker('✝️ صليب ربنا يسوع المسيح يحميك ويباركك')" class="text-right p-2 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-bold text-purple-900 transition flex items-center gap-2"><span>✝️</span><span>صليب ربنا يسوع المسيح يحميك</span></button>
+            <button onclick="sendSticker('✨ بركة وشفاعة أم النور والشهيد مارمرقس تكون معك')" class="text-right p-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-900 transition flex items-center gap-2"><span>✨</span><span>بركة وشفاعة أم النور ومارمرقس</span></button>
+            <button onclick="sendSticker('👑 خريستوس أنيستي.. آليثوس أنيستي')" class="text-right p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-900 transition flex items-center gap-2"><span>👑</span><span>خريستوس أنيستي.. آليثوس أنيستي</span></button>
+            <button onclick="sendSticker('🕯️ حللني واغفر لي يا قدس أبونا')" class="text-right p-2 rounded-xl bg-yellow-50 hover:bg-yellow-100 border border-yellow-200 text-xs font-bold text-yellow-900 transition flex items-center gap-2"><span>🕯️</span><span>حللني واغفر لي يا قدس أبونا</span></button>
+            <button onclick="sendSticker('🌿 أوصنا في الأعالي.. مبارك الآتي باسم الرب')" class="text-right p-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-teal-900 transition flex items-center gap-2"><span>🌿</span><span>أوصنا في الأعالي.. مبارك الآتي باسم الرب</span></button>
+            <button onclick="sendSticker('❤️ محبة الله الآب ونعمة الابن الوحيد وشركة الروح القدس مع جميعكم')" class="text-right p-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-xs font-bold text-red-900 transition flex items-center gap-2"><span>❤️</span><span>محبة الله الآب ونعمة الابن الوحيد معكم</span></button>
+            <button onclick="sendSticker('🎉 كل سنة وقدسك وكنيستنا بألف خير وسلام')" class="text-right p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-900 transition flex items-center gap-2"><span>🎉</span><span>كل سنة وقدسك بألف خير وسلام</span></button>
+            <button onclick="sendSticker('🍞 طوبى لمن يتعطف على المسكين.. بركة القديسين معك')" class="text-right p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-900 transition flex items-center gap-2"><span>🍞</span><span>طوبى لمن يتعطف على المسكين</span></button>
+          </div>
+        </div>
+
+        <!-- Tab 3: Common Emojis -->
+        <div id="waStickerContent-3" class="p-3 hidden overflow-y-auto">
+          <div class="grid grid-cols-8 gap-2 text-2xl text-center">
+            <button onclick="insertEmojiToInput('❤️')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">❤️</button>
+            <button onclick="insertEmojiToInput('👍')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">👍</button>
+            <button onclick="insertEmojiToInput('😊')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">😊</button>
+            <button onclick="insertEmojiToInput('😂')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">😂</button>
+            <button onclick="insertEmojiToInput('😮')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">😮</button>
+            <button onclick="insertEmojiToInput('😢')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">😢</button>
+            <button onclick="insertEmojiToInput('🔥')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🔥</button>
+            <button onclick="insertEmojiToInput('🎉')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🎉</button>
+            <button onclick="insertEmojiToInput('👏')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">👏</button>
+            <button onclick="insertEmojiToInput('🤝')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🤝</button>
+            <button onclick="insertEmojiToInput('🌹')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🌹</button>
+            <button onclick="insertEmojiToInput('🌸')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🌸</button>
+            <button onclick="insertEmojiToInput('💯')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">💯</button>
+            <button onclick="insertEmojiToInput('🕊️')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🕊️</button>
+            <button onclick="insertEmojiToInput('✝️')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">✝️</button>
+            <button onclick="insertEmojiToInput('🙏')" class="hover:scale-135 transition p-1 hover:bg-slate-100 rounded-lg">🙏</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attachment Bottom Sheet (Genuine File Pickers + Interactive Options) -->
+      <div id="waAttachmentSheet" class="hidden bg-white border-t border-slate-200 p-4 transition-all relative z-20 shadow-2xl animate-fade-in">
+        <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-100 text-xs font-bold text-slate-700">
+          <span>إرفاق</span>
+          <button onclick="toggleAttachmentSheet()" class="text-slate-400 hover:text-slate-700 font-bold p-1">✕</button>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <!-- 1. المعرض الحقيقي -->
+          <div onclick="triggerRealFileInput('photo')" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-110 active:scale-95 transition">
+              🖼️
+            </div>
+            <span class="text-[11px] font-bold text-slate-700">الصور والفيديوهات</span>
+          </div>
+
+          <!-- 2. المستندات الحقيقية -->
+          <div onclick="triggerRealFileInput('document')" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-sky-500 to-blue-600 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-110 active:scale-95 transition">
+              📄
+            </div>
+            <span class="text-[11px] font-bold text-slate-700">مستند</span>
+          </div>
+
+          <!-- 3. ملف صوتي حقيقي -->
+          <div onclick="triggerRealFileInput('audio')" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-110 active:scale-95 transition">
+              🎵
+            </div>
+            <span class="text-[11px] font-bold text-slate-700">ملف صوتي</span>
+          </div>
+
+          <!-- 4. الموقع -->
+          <div onclick="sendRealLocation()" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-600 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-110 active:scale-95 transition">
+              📍
+            </div>
+            <span class="text-[11px] font-bold text-slate-700">الموقع</span>
+          </div>
+
+          <!-- 5. جهة اتصال -->
+          <div onclick="sendRealContact()" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-500 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-110 active:scale-95 transition">
+              👤
+            </div>
+            <span class="text-[11px] font-bold text-slate-700">جهة اتصال</span>
+          </div>
+
+          <!-- 6. استطلاع رأي -->
+          <div onclick="openPollCreatorModal()" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-rose-500 to-pink-500 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-110 active:scale-95 transition">
+              📊
+            </div>
+            <span class="text-[11px] font-bold text-slate-700">استطلاع رأي</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Time Voice Recording Bar (Toggled when mic clicked) -->
+      <div id="waRecordingBar" class="hidden bg-[#f0f2f5] p-2 flex items-center justify-between border-t border-[#e2e8f0] relative z-20">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+          </span>
+          <span id="waRecordingTimer" class="font-mono text-xs font-bold text-slate-700">0:01</span>
+          <div class="flex items-center gap-0.5 mx-2">
+            <span class="w-1 h-3 bg-rose-500 rounded animate-pulse"></span>
+            <span class="w-1 h-5 bg-rose-500 rounded animate-pulse"></span>
+            <span class="w-1 h-2 bg-rose-500 rounded animate-pulse"></span>
+            <span class="w-1 h-4 bg-rose-500 rounded animate-pulse"></span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="cancelVoiceRecording()" class="p-2 text-slate-400 hover:text-rose-600 transition" title="إلغاء">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+          <button onclick="sendVoiceRecording()" class="w-9 h-9 rounded-full bg-[#00a884] text-white flex items-center justify-center shadow hover:scale-105 active:scale-95 transition" title="إرسال التسجيل">
+            <svg class="w-4 h-4 rotate-180" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modern WhatsApp Input Footer -->
+      <footer id="waChatInputFooter" class="bg-[#f0f2f5] p-2 flex items-center gap-1.5 border-t border-[#e2e8f0] relative z-20">
+        <div class="flex-1 bg-white rounded-3xl flex items-center px-3 py-1 border border-slate-200/90 shadow-2xs">
+          <!-- Emoji / Stickers button -->
+          <button onclick="toggleStickersDrawer()" class="text-[#54656f] hover:text-[#00a884] p-1 text-lg transition" title="ملصقات وإيموجي كنسية">
+            😀
+          </button>
+          <!-- Text Input -->
+          <input id="waInputMessage" oninput="handleWaInputKey(this)" onkeydown="if(event.key === 'Enter') sendChatMessageAction()" type="text" placeholder="اكتب رسالتك..." class="flex-1 bg-transparent text-[#0f172a] text-xs px-2 py-1.5 focus:outline-none">
+          <!-- Attachment button -->
+          <button onclick="toggleAttachmentSheet()" class="text-[#54656f] hover:text-[#00a884] p-1 text-lg transition" title="إرفاق ملف أو صورة من جهازك">
+            📎
+          </button>
+          <!-- Quick Camera button (triggers real image selector) -->
+          <button onclick="triggerRealFileInput('photo')" class="text-[#54656f] hover:text-[#00a884] p-1 text-base transition" title="التقاط أو إرسال صورة من جهازك">
+            📷
+          </button>
+        </div>
+
+        <!-- Dynamic Send / Microphone Button -->
+        <button id="waSendOrMicBtn" onclick="handleSendOrMicClick()" class="w-10 h-10 rounded-full bg-[#00a884] hover:bg-[#008f72] text-white flex items-center justify-center shrink-0 shadow-md active:scale-95 transition-all" title="تسجيل صوتي">
+          <span id="waSendOrMicIcon" class="text-base">🎙️</span>
+        </button>
+      </footer>
+
+      <!-- Read-Only / Broadcast Channel Banner -->
+      <footer id="waChannelReadOnlyFooter" class="hidden bg-[#f0f2f5] p-3 border-t border-[#e2e8f0] text-center select-none relative z-20">
+        <div class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs text-xs text-slate-600 font-bold max-w-sm mx-auto">
+          <i class="fa-solid fa-lock text-[#008069] text-xs"></i>
+          <span id="waChannelReadOnlyText">فقط المشرفون يمكنهم إرسال الرسائل في هذه المجموعة</span>
+        </div>
+      </footer>
+
+      <!-- ================= WhatsApp Voice Call Modal ================= -->
+      <div id="waVoiceCallModal" class="hidden fixed inset-0 z-[1000000] bg-gradient-to-b from-[#075e54] via-[#054c44] to-[#04332e] text-white flex flex-col justify-between p-6 responsive-app-frame sm:border-x border-emerald-800 shadow-2xl animate-fade-in">
+        <div class="text-center pt-8 space-y-2">
+          <div class="flex items-center justify-center gap-1 text-xs text-emerald-200">
+            <span>🔒</span>
+            <span>مكالمة مشفرة تماماً</span>
+          </div>
+          <h2 id="waCallTitle" class="text-xl font-black">أبونا أنطونيوس</h2>
+          <p id="waCallStatusText" class="text-sm text-emerald-200 animate-pulse">جاري الاتصال... رنين 📳</p>
+        </div>
+
+        <div class="flex justify-center my-auto">
+          <div class="relative w-32 h-32 rounded-full p-1 bg-white/20 border-2 border-white/40 shadow-2xl flex items-center justify-center">
+            <span id="waCallAvatar" class="text-5xl">✝️</span>
+            <div class="absolute inset-0 rounded-full border-4 border-emerald-400/40 animate-ping pointer-events-none"></div>
+          </div>
+        </div>
+
+        <!-- Call Action Controls -->
+        <div class="pb-8 space-y-6">
+          <div class="flex items-center justify-around px-4">
+            <button onclick="toggleCallMute(this)" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xl transition">
+              🎤
+            </button>
+            <button onclick="toggleCallSpeaker(this)" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xl transition">
+              🔊
+            </button>
+            <button onclick="startWhatsAppCall('video')" class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xl transition">
+              📹
+            </button>
+          </div>
+
+          <div class="flex justify-center">
+            <button onclick="endWhatsAppCall()" class="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center text-2xl shadow-xl hover:scale-105 active:scale-95 transition" title="إنهاء المكالمة">
+              📞
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= WhatsApp Video Call Modal ================= -->
+      <div id="waVideoCallModal" class="hidden fixed inset-0 z-[1000000] bg-black text-white flex flex-col justify-between p-4 responsive-app-frame sm:border-x border-slate-700 shadow-2xl animate-fade-in relative overflow-hidden">
+        <!-- Background Simulated Church Altar Video Feed -->
+        <img src="assets/images/img_14.jpg" alt="Video Feed" class="absolute inset-0 w-full h-full object-cover opacity-85">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/60 pointer-events-none"></div>
+
+        <!-- Top Header -->
+        <div class="relative z-10 flex items-center justify-between text-xs pt-4">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span id="waVideoTitle" class="font-bold">أبونا أنطونيوس (مكالمة فيديو)</span>
+          </div>
+          <span id="waVideoTimer" class="font-mono bg-black/40 px-2 py-0.5 rounded-full">00:15</span>
+        </div>
+
+        <!-- Self Front Camera Preview (PIP Corner) -->
+        <div class="relative z-10 flex justify-end">
+          <div class="w-24 h-36 rounded-2xl overflow-hidden border-2 border-white/80 shadow-2xl bg-slate-800 relative">
+            <img src="assets/images/img_03.jpg" alt="Self View" class="w-full h-full object-cover">
+            <span class="absolute bottom-1 right-1 text-[9px] bg-black/60 px-1 rounded text-white">أنت</span>
+          </div>
+        </div>
+
+        <!-- Video Call Action Controls -->
+        <div class="relative z-10 pb-6 flex items-center justify-around">
+          <button onclick="showCustomToast('تم تبديل الكاميرا 🔄')" class="w-12 h-12 rounded-full bg-black/40 backdrop-blur border border-white/30 flex items-center justify-center text-xl transition">
+            🔄
+          </button>
+          <button onclick="toggleCallMute(this)" class="w-12 h-12 rounded-full bg-black/40 backdrop-blur border border-white/30 flex items-center justify-center text-xl transition">
+            🎤
+          </button>
+          <button onclick="endWhatsAppCall()" class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center text-2xl shadow-xl hover:scale-105 active:scale-95 transition" title="إنهاء المكالمة">
+            📞
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= WhatsApp Message Actions Modal / Bottom Sheet ================= -->
+      <div id="waMessageActionModal" class="hidden fixed inset-0 z-[1000000] bg-black/40 backdrop-blur-xs flex items-end justify-center p-3 animate-fade-in" onclick="closeMessageActionsModal()">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-4 space-y-3 animate-slide-up" onclick="event.stopPropagation()">
+          
+          <!-- Modal Header -->
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2 text-xs font-bold text-slate-700">
+            <span class="flex items-center gap-1.5">
+              <span>💬</span>
+              <span>خيارات الرسالة</span>
+            </span>
+            <button onclick="closeMessageActionsModal()" class="text-slate-400 hover:text-slate-700 font-bold p-1" title="إغلاق">✕</button>
+          </div>
+
+          <!-- Actions List -->
+          <div class="divide-y divide-slate-100 text-xs font-bold text-slate-700">
+
+            <!-- 1. Reply (الرد المقتبس) -->
+            <button id="waMenuReplyBtn" onclick="replyToCurrentActiveMessage()" class="w-full py-2.5 px-3 hover:bg-slate-50 rounded-xl flex items-center justify-between transition">
+              <span class="flex items-center gap-2.5">
+                <span class="text-base text-[#00a884]">↩️</span>
+                <span>الرد على الرسالة</span>
+              </span>
+              <span class="text-[10px] text-slate-400">رد مقتبس</span>
+            </button>
+
+            <!-- 2. Message Info (معلومات الرسالة) -->
+            <button id="waMenuInfoBtn" onclick="openMessageInfoModal()" class="w-full py-2.5 px-3 hover:bg-slate-50 rounded-xl flex items-center justify-between transition">
+              <span class="flex items-center gap-2.5">
+                <span class="text-base text-sky-600">ℹ️</span>
+                <span>معلومات الرسالة</span>
+              </span>
+              <span class="text-[10px] text-sky-600 bg-sky-50 px-2 py-0.5 rounded-full font-bold">استلام وقراءة</span>
+            </button>
+
+            <!-- 3. Edit (Dynamic - only for user's messages) -->
+            <button id="waMenuEditBtn" onclick="editCurrentActiveMessage()" class="w-full py-2.5 px-3 hover:bg-slate-50 rounded-xl flex items-center justify-between transition">
+              <span class="flex items-center gap-2.5">
+                <span class="text-base text-amber-500">✏️</span>
+                <span>تعديل الرسالة</span>
+              </span>
+              <span class="text-[10px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">متاح لرسائلك</span>
+            </button>
+
+            <!-- 4. Copy -->
+            <button id="waMenuCopyBtn" onclick="copyCurrentActiveMessage()" class="w-full py-2.5 px-3 hover:bg-slate-50 rounded-xl flex items-center justify-between transition">
+              <span class="flex items-center gap-2.5">
+                <span class="text-base text-slate-500">📋</span>
+                <span>نسخ النص</span>
+              </span>
+            </button>
+
+            <!-- 5. Pin / Unpin -->
+            <button onclick="pinCurrentActiveMessage()" class="w-full py-2.5 px-3 hover:bg-slate-50 rounded-xl flex items-center justify-between transition">
+              <span class="flex items-center gap-2.5">
+                <span id="waMenuPinIcon" class="text-base text-amber-600">📌</span>
+                <span id="waMenuPinText">تثبيت في أعلى المحادثة</span>
+              </span>
+            </button>
+
+            <!-- 6. Star / Unstar -->
+            <button onclick="starCurrentActiveMessage()" class="w-full py-2.5 px-3 hover:bg-slate-50 rounded-xl flex items-center justify-between transition">
+              <span class="flex items-center gap-2.5">
+                <span id="waMenuStarIcon" class="text-base text-amber-400">⭐</span>
+                <span id="waMenuStarText">تمييز بنجمة</span>
+              </span>
+            </button>
+
+            <!-- 7. Delete -->
+            <button onclick="promptDeleteCurrentActiveMessage()" class="w-full py-2.5 px-3 hover:bg-rose-50 rounded-xl flex items-center justify-between text-rose-600 transition">
+              <span class="flex items-center gap-2.5">
+                <span class="text-base">🗑️</span>
+                <span>حذف الرسالة</span>
+              </span>
+            </button>
+          </div>
+
+          <button onclick="closeMessageActionsModal()" class="w-full py-2 text-center text-xs font-bold text-slate-400 hover:text-slate-700 pt-1">
+            إلغاء
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= WhatsApp Message Info Modal ================= -->
+      <div id="waMessageInfoModal" class="hidden fixed inset-0 z-[1000000] bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in" onclick="if(event.target === this) closeMessageInfoModal()">
+        <div class="bg-[#f0f2f5] w-full max-w-sm rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden text-right border border-slate-200 animate-slide-up">
+          <!-- Top Bar -->
+          <div class="bg-[#008069] text-white px-4 py-3 flex items-center justify-between shadow-xs">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="closeMessageInfoModal()" class="p-1 rounded-full hover:bg-white/10 text-white">
+                <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+              <h3 class="text-xs sm:text-sm font-bold">معلومات الرسالة</h3>
+            </div>
+            <span class="text-[10.5px] bg-white/20 text-white px-2 py-0.5 rounded-full font-mono">تفاصيل القراءة</span>
+          </div>
+
+          <!-- Body -->
+          <div class="p-4 space-y-3.5 overflow-y-auto max-h-[80vh]">
+            <!-- Preview of the Message Bubble -->
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <div class="text-[10.5px] font-bold text-[#008069] mb-1" id="waInfoSender">أنت</div>
+              <div id="waInfoMessagePreview" class="text-xs text-slate-800 leading-relaxed whitespace-pre-wrap"></div>
+              <div class="text-[9.5px] text-slate-400 mt-2 text-left font-mono" id="waInfoTimestamp"></div>
+            </div>
+
+            <!-- Receipts Card (Read, Delivered, Sent) -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs divide-y divide-slate-100 text-xs">
+              <!-- Read -->
+              <div class="p-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="text-base font-bold text-[#53bdeb]">✓✓</span>
+                  <div>
+                    <span class="font-bold text-slate-800 block">تمت القراءة</span>
+                    <span class="text-[10px] text-slate-400 block mt-0.5" id="waInfoReadTime">اليوم في ٠٨:١٥ م</span>
+                  </div>
+                </div>
+                <span class="text-[10px] bg-sky-50 text-sky-700 px-2 py-0.5 rounded-full font-bold">مقروءة</span>
+              </div>
+
+              <!-- Delivered -->
+              <div class="p-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="text-base font-bold text-slate-400">✓✓</span>
+                  <div>
+                    <span class="font-bold text-slate-800 block">تم التسليم</span>
+                    <span class="text-[10px] text-slate-400 block mt-0.5" id="waInfoDeliveredTime">اليوم في ٠٨:١٤ م</span>
+                  </div>
+                </div>
+                <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">مستلمة</span>
+              </div>
+
+              <!-- Sent -->
+              <div class="p-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="text-base font-bold text-slate-400">✓</span>
+                  <div>
+                    <span class="font-bold text-slate-800 block">تم الإرسال</span>
+                    <span class="text-[10px] text-slate-400 block mt-0.5" id="waInfoSentTime">اليوم في ٠٨:١٤ م</span>
+                  </div>
+                </div>
+                <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">صادرة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= WhatsApp Delete Confirmation Dialog ================= -->
+      <div id="waDeleteModal" class="hidden fixed inset-0 z-[1000000] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in" onclick="closeDeleteModal()">
+        <div class="bg-white w-full max-w-xs rounded-2xl shadow-2xl p-4 space-y-3.5 text-right" onclick="event.stopPropagation()">
+          <h4 class="text-sm font-bold text-slate-800">حذف الرسالة؟</h4>
+          <p class="text-xs text-slate-500 leading-relaxed" id="waDeleteSubtext">اختر طريقة الحذف المناسبة لك:</p>
+          <div class="space-y-2 pt-1" id="waDeleteOptionsContainer">
+            <button id="waBtnDeleteEveryone" onclick="confirmDeleteMessage('everyone')" class="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition flex items-center justify-between">
+              <span id="waBtnDeleteEveryoneText">حذف لدى الجميع</span>
+              <span>🚫</span>
+            </button>
+            <button id="waBtnDeleteMe" onclick="confirmDeleteMessage('me')" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center justify-between">
+              <span>حذف لدي</span>
+              <span>🗑️</span>
+            </button>
+            <button onclick="closeDeleteModal()" class="w-full py-1.5 text-center text-xs font-bold text-slate-400 hover:text-slate-600">
+              إلغاء
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= WhatsApp Full-Screen Image Lightbox Viewer ================= -->
+      <div id="waImageLightboxModal" class="hidden fixed inset-0 z-[1000000] bg-[#0c1317]/95 flex flex-col justify-between animate-fade-in select-none">
+        <!-- Top bar -->
+        <div class="p-3 bg-black/40 flex items-center justify-between text-white text-xs">
+          <div class="flex items-center gap-2">
+            <button onclick="closeLightboxImage()" class="p-1 hover:bg-white/10 rounded-full text-white">
+              <svg class="w-6 h-6 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+            <div>
+              <span id="waLightboxSender" class="font-bold block">الصورة المرفقة</span>
+              <span id="waLightboxTime" class="text-[10px] text-slate-400 block">اليوم</span>
+            </div>
+          </div>
+          <a id="waLightboxDownloadBtn" href="#" download="church_photo.jpg" class="p-2 bg-white/10 hover:bg-white/20 rounded-full text-white" title="تحميل الصورة">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          </a>
+        </div>
+        <!-- Image display -->
+        <div class="flex-1 flex items-center justify-center p-2 overflow-hidden">
+          <img id="waLightboxImg" src="" alt="عرض مكبّر" class="max-h-[80vh] max-w-full object-contain rounded-lg shadow-2xl">
+        </div>
+        <!-- Caption bar -->
+        <div id="waLightboxCaptionBar" class="p-3 bg-black/60 text-white text-xs text-center min-h-[40px]">
+          <p id="waLightboxCaptionText"></p>
+        </div>
+      </div>
+
+      <!-- ================= WhatsApp Interactive Poll Creator Modal ================= -->
+      <div id="waPollCreatorModal" class="hidden fixed inset-0 z-[1000000] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in" onclick="closePollCreatorModal()">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-4 space-y-3 text-right" onclick="event.stopPropagation()">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <span>📊</span>
+              <span>إنشاء استطلاع رأي (WhatsApp Poll)</span>
+            </span>
+            <button onclick="closePollCreatorModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">السؤال أو الموضوع المطروح:</label>
+            <input id="waPollQuestionInput" type="text" placeholder="مثال: موعد قداس عيد الصليب الأنسب لكم؟" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#00a884]">
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-bold text-slate-600">خيارات التصويت:</label>
+            <input id="waPollOpt1" type="text" placeholder="الخيار الأول (مثال: الجمعة ٦:٠٠ ص)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none">
+            <input id="waPollOpt2" type="text" placeholder="الخيار الثاني (مثال: السبت ٧:٠٠ ص)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none">
+            <input id="waPollOpt3" type="text" placeholder="الخيار الثالث (اختياري)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none">
+          </div>
+          <div class="flex items-center gap-2 pt-2">
+            <button onclick="submitNewPollAction()" class="flex-1 py-2 bg-[#00a884] hover:bg-[#008f72] text-white font-bold text-xs rounded-xl shadow transition">
+              إرسال الاستطلاع 📊
+            </button>
+            <button onclick="closePollCreatorModal()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+              إلغاء
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= WhatsApp Group / Contact Info Modal ================= -->
+      <div id="waGroupInfoModal" class="hidden fixed inset-0 z-[1000000] bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in" onclick="if(event.target === this) closeGroupInfoModal()">
+        <div class="bg-[#f8fafc] w-full max-w-md max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden text-right border border-slate-200">
+          
+          <!-- Top Bar -->
+          <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-4 py-3 flex items-center justify-between border-b border-slate-100 shadow-2xs">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#008069]"></span>
+              <span class="text-xs font-bold text-slate-800" id="waGroupInfoModalHeading">معلومات المجموعة والخدام</span>
+            </div>
+            <button type="button" onclick="closeGroupInfoModal()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-black font-bold text-xs flex items-center justify-center transition active:scale-95 cursor-pointer" title="إغلاق">✕</button>
+          </div>
+
+          <!-- Scrollable Group Info Body -->
+          <div class="flex-1 overflow-y-auto p-4 space-y-3.5 text-xs pb-8">
+            
+            <!-- Hero Card: Avatar & Title & Subtitle -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 text-center space-y-2 shadow-2xs">
+              <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-tr from-[#008069] to-emerald-400 text-white flex items-center justify-center text-3xl shadow-sm border-2 border-white" id="waGroupInfoAvatar">
+                👥
+              </div>
+              <div>
+                <h3 class="font-black text-slate-800 text-sm sm:text-base leading-tight" id="waGroupInfoTitle">جروب الاجتماع</h3>
+                <p class="text-[11px] text-slate-500 font-medium mt-0.5" id="waGroupInfoSubtitle">٢٤٥ عضو • إشراف الخدام</p>
+              </div>
+            </div>
+
+            <!-- Meeting Specs Card (Saint, Time, Location, Topic) -->
+            <div id="waGroupInfoSpecsCard" class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-2 text-xs">
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 pb-1.5 border-b border-slate-100">
+                <span class="flex items-center gap-1.5 text-[#008069]">
+                  <i class="fa-solid fa-church"></i>
+                  <span>تفاصيل ومواعيد اللقاء</span>
+                </span>
+                <span id="waGroupInfoBadge" class="bg-sky-100 text-[#0284c7] px-2 py-0.2 rounded-full font-bold">شباب</span>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-100">
+                  <span class="text-slate-400 block text-[9.5px]">الموعد:</span>
+                  <span id="waGroupInfoTime" class="font-bold text-slate-800">الخميس ٧:٠٠ م</span>
+                </div>
+                <div class="bg-slate-50 p-2 rounded-xl border border-slate-100">
+                  <span class="text-slate-400 block text-[9.5px]">المكان:</span>
+                  <span id="waGroupInfoPlace" class="font-bold text-slate-800">مسرح الكنيسة</span>
+                </div>
+              </div>
+
+              <div class="bg-emerald-50/60 p-2.5 rounded-xl border border-emerald-100/80 text-[11px] text-slate-700 leading-relaxed">
+                <strong class="text-[#008069] ml-1">موضوع الاجتماع:</strong>
+                <span id="waGroupInfoTopic">تأملات روحية وأنشطة هادفة</span>
+              </div>
+            </div>
+
+            <!-- SECTION: Assigned Servants with 1-on-1 Private Chat Button (قسم الخدام والمحادثة الخاصة) -->
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-2.5 shadow-2xs">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                  <h4 class="font-bold text-slate-800 text-xs">خدام ومشرفو الاجتماع (<span id="waGroupServantsCount">3</span>)</h4>
+                </div>
+                <span class="text-[10px] text-slate-400 font-semibold">متاح للمراسلة الفردية</span>
+              </div>
+              <p class="text-[10.5px] text-slate-500 leading-tight">
+                اضغط على زر <strong class="text-[#008069]">«محادثة خاصة 💬»</strong> لبدء شات منفرد ومباشر مع أي خادم لطرح الأسئلة وطلب الإرشاد الروحي.
+              </p>
+
+              <!-- Servants List Container -->
+              <div id="waGroupServantsContainer" class="space-y-2">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+
+            <!-- SECTION: Pending Join Requests (Visible to Servants / Admins) -->
+            <div id="waGroupJoinRequestsSection" class="bg-white p-3.5 rounded-2xl border border-amber-200 bg-amber-50/20 space-y-2.5 shadow-2xs hidden">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                  <h4 class="font-bold text-amber-900 text-xs">طلبات الانضمام المعلقة للجروب (<span id="waGroupJoinReqCount">1</span>)</h4>
+                </div>
+                <span class="text-[9.5px] bg-amber-100 text-amber-800 font-extrabold px-1.5 py-0.2 rounded-md">صلاحية مشرف</span>
+              </div>
+              
+              <!-- Join Requests Container -->
+              <div id="waGroupJoinRequestsContainer" class="space-y-2">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+
+            <!-- SECTION: Group Members List -->
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-2.5 shadow-2xs">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                  <h4 class="font-bold text-slate-800 text-xs">أعضاء المجموعة (<span id="waGroupMembersCount">4</span>)</h4>
+                </div>
+                <span id="waGroupMembersModBadge" class="text-[9.5px] text-slate-400">عرض الأعضاء</span>
+              </div>
+
+              <!-- Members Container -->
+              <div id="waGroupMembersContainer" class="space-y-1.5 max-h-48 overflow-y-auto">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+
+<!-- ========================================================================= -->
+<!-- NOTIFICATIONS CENTER PAGE (صفحة الإشعارات والتنبيهات الكنسية والتذكيرات المجدولة) -->
+<!-- ========================================================================= -->
+<section id="notificationsModal" class="fixed inset-0 z-[99999] bg-[#f8fafc] flex flex-col hidden responsive-app-frame sm:border-x border-slate-200 shadow-2xl h-screen h-[100dvh]">
+  
+  <!-- Top App Bar / Page Header -->
+  <header class="w-full bg-[#0284c7] text-white px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-md shrink-0 select-none">
+    <div class="flex items-center gap-2 min-w-0">
+      <button type="button" onclick="closeNotificationsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 cursor-pointer active:scale-95 transition" title="رجوع">
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </button>
+      <div class="min-w-0">
+        <h3 class="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 truncate">
+          <span>مركز الإشعارات والتذكيرات</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        </h3>
+        <p class="text-[10px] text-sky-100 truncate">متابعة المواعيد والرسائل الكنسية</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" onclick="markAllNotificationsAsRead()" class="text-[10px] sm:text-[11px] font-bold bg-white/20 hover:bg-white/30 text-white px-2.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 shadow-2xs whitespace-nowrap" title="تحديد الكل كمقروء">
+        <i class="fa-solid fa-check-double text-[10px]"></i>
+        <span>مقروء الكل</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sub-tabs Switcher: All Notifications vs. Scheduled In-App Reminders -->
+  <div class="w-full p-2.5 bg-white border-b border-slate-200/80 shrink-0">
+    <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl">
+      <button type="button" id="btnNotifTabAll" onclick="switchNotifSubTab('all')" class="flex-1 py-2 px-2 rounded-xl font-bold text-xs bg-[#0284c7] text-white shadow-2xs transition cursor-pointer flex items-center justify-center gap-1.5 text-center">
+        <span>التنبيهات العامة</span>
+      </button>
+      <button type="button" id="btnNotifTabReminders" onclick="switchNotifSubTab('reminders')" class="flex-1 py-2 px-2 rounded-xl font-bold text-xs bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex items-center justify-center gap-1.5 cursor-pointer text-center">
+        <span>التذكيرات المجدولة</span>
+        <span id="notifRemindersBadgeCount" class="bg-amber-400 text-amber-950 font-black text-[9px] px-1.5 py-0.2 rounded-full">1</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Content Container (Full Height Scrollable) -->
+  <div class="w-full flex-1 overflow-y-auto p-3.5 space-y-2.5">
+    <!-- VIEW 1: All Notifications List -->
+    <div id="notificationsAllView" class="space-y-3 text-xs">
+      
+      <!-- Notification 1: تأكيد موعد سر -->
+      <div class="p-3.5 rounded-2xl bg-white border border-emerald-200 shadow-2xs hover:shadow-xs transition flex items-start gap-3 relative">
+        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shrink-0 mt-0.5 shadow-2xs">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <h4 class="font-bold text-slate-800 text-xs truncate">تم تأكيد موعد سر الزيجة</h4>
+            <span class="text-[9.5px] text-emerald-700 font-bold shrink-0">منذ ساعة</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+            وافق قدس أبونا أنطونيوس على موعد الإكليل المقدس يوم الجمعة القادم الساعة ٦:٠٠ مساءً.
+          </p>
+        </div>
+      </div>
+
+      <!-- Notification 2: تذكير بالقداس -->
+      <div class="p-3.5 rounded-2xl bg-white border border-sky-200 shadow-2xs hover:shadow-xs transition flex items-start gap-3 relative">
+        <div class="w-9 h-9 rounded-xl bg-sky-100 text-[#0284c7] flex items-center justify-center text-sm shrink-0 mt-0.5 shadow-2xs">
+          <i class="fa-solid fa-church"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <h4 class="font-bold text-slate-800 text-xs truncate">تذكير بالقداس الإلهي باكر</h4>
+            <span class="text-[9.5px] text-slate-400 font-medium shrink-0">أمس</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+            يبدأ باكر والقداس الإلهي غداً في تمام الساعة ٠٦:٣٠ ص بمذبح السيدة العذراء.
+          </p>
+        </div>
+      </div>
+
+      <!-- Notification 3: دراسة الكتاب المقدس -->
+      <div class="p-3.5 rounded-2xl bg-white border border-amber-200 shadow-2xs hover:shadow-xs transition flex items-start gap-3 relative">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm shrink-0 mt-0.5 shadow-2xs">
+          <i class="fa-solid fa-book-bible"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <h4 class="font-bold text-slate-800 text-xs truncate">خطة قراءة الكتاب المقدس</h4>
+            <span class="text-[9.5px] text-slate-400 font-medium shrink-0">أمس</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+            أصحاحات اليوم من سفر التكوين جاهزة للتأمل. حافظ على استمرارية الـ Streak!
+          </p>
+        </div>
+      </div>
+
+      <!-- Notification 4: تنويه نهضة كنسية -->
+      <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:shadow-xs transition flex items-start gap-3 relative">
+        <div class="w-9 h-9 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center text-sm shrink-0 mt-0.5 shadow-2xs">
+          <i class="fa-solid fa-bullhorn"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <h4 class="font-bold text-slate-800 text-xs truncate">نهضة الشهيد مارمرقس</h4>
+            <span class="text-[9.5px] text-slate-400 font-medium shrink-0">منذ يومين</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
+            تبدأ العشيات اليومية في تمام السادسة مساءً بحضور الآباء الكهنة.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VIEW 2: Scheduled In-App Reminders List -->
+    <div id="notificationsRemindersView" class="space-y-3 text-xs hidden">
+      <div id="scheduledRemindersListScroll" class="space-y-2.5">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Footer -->
+  <footer class="w-full p-3 bg-white border-t border-slate-200/80 shrink-0 text-center text-[10.5px] text-slate-400 font-medium">
+    <div class="flex items-center justify-center gap-1.5">
+      <i class="fa-solid fa-shield-halved text-sky-500"></i>
+      <span>تنبيهات وتذكيرات الكنيسة تعمل محلياً وأوفلاين 100% بدون إنترنت</span>
+    </div>
+  </footer>
+
+</section>
+
+
+    <!-- ========================================================================= -->
+    <!-- USER PROFILE FULL PAGE VIEW (صفحة الملف التعريفي والأسرة الكنسية)          -->
+    <!-- ========================================================================= -->
+    <section id="userProfileModal" class="fixed inset-0 z-50 bg-[#f8fafc] flex flex-col hidden responsive-app-frame sm:border-x border-slate-200 shadow-2xl select-none overflow-hidden transition-all duration-300">
+      
+      <!-- Top Navigation Header Bar -->
+      <header class="w-full sticky top-0 z-30 bg-[#0284c7] text-white px-4 py-3 flex items-center justify-between border-b border-sky-600 shadow-md shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition active:scale-95 cursor-pointer shrink-0" title="رجوع">
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+          <div class="min-w-0">
+            <h2 class="text-sm font-black text-white leading-tight truncate">الملف التعريفي</h2>
+            <p class="text-[10.5px] text-sky-100 font-medium truncate">البيانات الرئيسية والعضوية الكنسية</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Profile Content -->
+      <div class="w-full flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-4 pb-16">
+
+        <!-- 1. Header Profile Card with Cover & Avatar -->
+        <div class="profile-card w-full">
+          <div class="cover w-full">
+            <!-- Decorative Orthodox Cross Pattern Watermark -->
+            <div class="absolute inset-0 flex items-center justify-between px-6 opacity-15 pointer-events-none text-white text-2xl">
+              <span>✝</span>
+              <span>☦</span>
+              <span>✝</span>
+            </div>
+
+            <!-- Top Action Bar inside Cover spanning full width -->
+            <div class="relative z-20 w-full flex items-center justify-between px-3.5 pt-3">
+              <span class="px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-md border border-white/25 text-white text-[10.5px] font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-id-badge text-amber-300 text-xs"></i>
+                <span>عضوية كنسية</span>
+              </span>
+
+              <button type="button" onclick="toggleInlineEditPersonal()" class="px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/35 text-white text-[11px] font-bold flex items-center gap-1.5 transition active:scale-95 shadow-sm cursor-pointer" title="تعديل البيانات الأساسية">
+                <i class="fa-regular fa-pen-to-square"></i>
+                <span>تعديل</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Avatar Wrapper with Overlap & Camera Button -->
+          <div class="avatar-wrapper">
+            <div id="profViewAvatarContainer" class="w-full h-full rounded-full border-4 border-white shadow-md overflow-hidden bg-gradient-to-tr from-[#0284c7] to-[#38bdf8] flex items-center justify-center">
+              <img id="profViewAvatarImg" src="" alt="الصورة الشخصية" class="w-full h-full object-cover hidden">
+              <span id="profViewAvatarLetter" class="text-2xl font-black text-white"></span>
+            </div>
+            <button type="button" onclick="openAvatarActionModal()" class="camera-btn" title="تعديل الصورة الشخصية">
+              <i class="fa-solid fa-camera"></i>
+            </button>
+            <input type="file" id="profAvatarFileInput" accept="image/*" class="hidden" onchange="handleProfileAvatarUpload(event)">
+          </div>
+
+          <!-- Profile Header Info -->
+          <div class="profile-header-info">
+            <div class="flex items-center justify-center gap-2 flex-wrap mb-1">
+              <h2 id="profViewName" class="text-base sm:text-lg font-black text-slate-900 leading-normal">--</h2>
+              <span class="fb-verified-badge" title="حساب موثق"><i class="fa-solid fa-check"></i></span>
+            </div>
+            <p id="profViewSubtitle" class="text-xs text-slate-500 font-semibold flex items-center justify-center gap-1.5 flex-wrap text-center w-full leading-relaxed">
+              <i class="fa-solid fa-church text-[#0284c7] text-[11px]"></i>
+              <span>--</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Church Owner Management Hub Card (يظهر فقط لمالك ومسؤول الكنيسة) -->
+        <div id="ownerProfileManagementCard" class="hidden bg-gradient-to-br from-amber-50/90 via-white to-amber-100/50 rounded-3xl p-4 sm:p-5 border-2 border-amber-300 shadow-md space-y-3.5">
+          <div class="flex items-center justify-between border-b border-amber-200/80 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-600 text-white flex items-center justify-center text-sm shadow-xs">
+                <i class="fa-solid fa-crown"></i>
+              </span>
+              <div>
+                <h3 class="text-xs sm:text-sm font-black text-amber-950">لوحة تحكم وإدارة الكنيسة</h3>
+                <p class="text-[10px] text-amber-800 font-semibold">صلاحيات كاملة لإضافة وتعديل الأنشطة الكنسية</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-200/90 text-amber-900 font-black text-[10px] border border-amber-300 shadow-2xs">
+              مسؤول معتمد ✓
+            </span>
+          </div>
+
+          <!-- Quick Stats Grid -->
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-white/95 rounded-2xl p-2.5 border border-amber-200 shadow-2xs">
+              <div class="text-[10px] font-bold text-slate-500">مواعيد الجدول</div>
+              <div id="ownerStatSchedCount" class="text-lg font-black text-amber-800 mt-0.5 font-mono">--</div>
+            </div>
+            <div class="bg-white/95 rounded-2xl p-2.5 border border-amber-200 shadow-2xs">
+              <div class="text-[10px] font-bold text-slate-500">الاجتماعات</div>
+              <div id="ownerStatMeetCount" class="text-lg font-black text-[#0284c7] mt-0.5 font-mono">--</div>
+            </div>
+            <div class="bg-white/95 rounded-2xl p-2.5 border border-amber-200 shadow-2xs">
+              <div class="text-[10px] font-bold text-slate-500">الحصص والفصول</div>
+              <div id="ownerStatClassCount" class="text-lg font-black text-purple-700 mt-0.5 font-mono">--</div>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="space-y-2 pt-1">
+            <button type="button" onclick="closeProfileModal(); openOwnerScheduleEditorModal();" class="w-full py-2.5 px-3 rounded-2xl bg-gradient-to-l from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-black text-xs transition active:scale-95 shadow-xs flex items-center justify-between cursor-pointer">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-calendar-plus text-sm"></i>
+                <span>إضافة موعد كنسي جديد بالجدول</span>
+              </span>
+              <i class="fa-solid fa-chevron-left text-[11px] opacity-80"></i>
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="closeProfileModal(); openOwnerMeetingEditor();" class="py-2.5 px-2.5 rounded-2xl bg-gradient-to-l from-[#0284c7] to-[#0369a1] hover:from-[#0369a1] hover:to-[#075985] text-white font-bold text-xs transition active:scale-95 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-users-viewfinder text-xs"></i>
+                <span>إضافة اجتماع جديد</span>
+              </button>
+              <button type="button" onclick="closeProfileModal(); openOwnerClassEditor();" class="py-2.5 px-2.5 rounded-2xl bg-gradient-to-l from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-bold text-xs transition active:scale-95 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-graduation-cap text-xs"></i>
+                <span>إضافة حصة جديدة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Section Card: Primary Personal & Church Info (البيانات الرئيسية فقط) -->
+        <div class="info-card" id="cardPersonalContainer">
+          <div class="info-card-header">
+            <div class="info-card-title">
+              <i class="fa-solid fa-user-check"></i>
+              <span>البيانات الرئيسية</span>
+            </div>
+            <button type="button" id="btnTogglePersonalInline" onclick="toggleInlineEditPersonal()" class="edit-btn">
+              <i class="fa-regular fa-pen-to-square"></i>
+              <span id="lblBtnPersonalInline">تعديل</span>
+            </button>
+          </div>
+
+          <!-- وضع العرض الافتراضي (View Mode) -->
+          <div id="personalViewSection">
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">الاسم بالكامل</span>
+                <span id="profViewNameVal" class="info-value font-bold text-slate-800">--</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">رقم الهاتف</span>
+                <span id="profViewPhone" class="info-value font-mono">--</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">تاريخ الميلاد</span>
+                <span id="profViewBirth" class="info-value">--</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">الدور في الأسرة</span>
+                <span id="profViewRole" class="info-value font-bold text-[#0284c7]">--</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">الكنيسة التابع لها</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="profViewChurch" class="info-value">--</span>
+                  <span id="profViewChurchBadge" class="fb-verified-badge" title="كنيسة معتمدة"><i class="fa-solid fa-check"></i></span>
+                </div>
+              </div>
+              <div class="info-item">
+                <span class="info-label">أب الاعتراف</span>
+                <span id="profViewPriest" class="info-value font-bold text-amber-800">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- وضع التعديل المباشر داخل نفس الكرت (Inline Edit Mode) -->
+          <div id="personalEditSection" class="hidden space-y-3 pt-1">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل *</label>
+              <input id="inlineProfName" type="text" class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0284c7] rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none transition">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف *</label>
+                <input id="inlineProfPhone" type="tel" maxlength="11" class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0284c7] rounded-xl px-3 py-2 text-xs font-bold font-mono text-slate-800 outline-none transition">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ الميلاد</label>
+                <input id="inlineProfBirth" type="date" class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0284c7] rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none transition">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">الدور في الأسرة</label>
+                <select id="inlineProfRole" class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0284c7] rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800 outline-none transition">
+                  <option value="father">أب / زوج</option>
+                  <option value="mother">أم / زوجة</option>
+                  <option value="son">ابن / شاب</option>
+                  <option value="daughter">ابنة / شابة</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">أب الاعتراف</label>
+                <input id="inlineProfPriest" type="text" placeholder="القمص أنطونيوس" class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0284c7] rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none transition">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الكنيسة التابع لها</label>
+              <input id="inlineProfChurch" type="text" class="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#0284c7] rounded-xl px-3 py-2 text-xs font-bold text-slate-800 outline-none transition">
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+              <button type="button" onclick="cancelInlineEditPersonal()" class="px-3.5 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-bold cursor-pointer transition">إلغاء</button>
+              <button type="button" onclick="saveInlineEditPersonal()" class="px-4 py-1.5 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold shadow-xs cursor-pointer transition flex items-center gap-1.5">
+                <i class="fa-solid fa-check"></i>
+                <span>حفظ التعديلات</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action: الرجوع للصفحة الرئيسية -->
+        <div class="pt-2 pb-4 space-y-2">
+          <button type="button" onclick="closeProfileModal()" class="w-full py-2.5 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-house text-sm text-[#0284c7]"></i>
+            <span>الرجوع للصفحة الرئيسية</span>
+          </button>
+          <button type="button" onclick="performCleanLogout()" class="w-full py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 font-bold text-xs transition shadow-2xs flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-arrow-right-from-bracket text-sm text-rose-500"></i>
+            <span>تسجيل الخروج من الحساب</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AVATAR ACTIONS BOTTOM SHEET -->
+    <div id="avatarActionModal" onclick="if(event.target === this) closeEditModal('avatarActionModal')" class="profile-edit-modal fixed inset-0 bg-black/70 backdrop-blur-xs z-[99999] hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-xs p-5 text-[#0f172a] shadow-2xl space-y-3 border border-sky-100 text-center">
+        <h3 class="font-bold text-sm text-[#0f172a]">الصورة الشخصية</h3>
+        <p class="text-[11px] text-slate-500">اختر الإجراء المطلوب لتعديل صورة ملفك الشخصي</p>
+        
+        <div class="space-y-2 pt-2">
+          <button type="button" onclick="document.getElementById('profAvatarFileInput').click(); closeEditModal('avatarActionModal');" class="w-full py-2.5 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-xs shadow-xs transition flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-camera"></i>
+            <span>اختيار صورة جديدة</span>
+          </button>
+          <button type="button" id="btnActionRemoveAvatar" onclick="removeProfileAvatar(); closeEditModal('avatarActionModal');" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-regular fa-trash-can"></i>
+            <span>إزالة الصورة والعودة للحرف الأول</span>
+          </button>
+          <button type="button" onclick="closeEditModal('avatarActionModal')" class="w-full py-2 rounded-xl border border-slate-200 text-slate-500 font-bold text-xs hover:bg-slate-50 transition cursor-pointer">
+            إلغاء
+          </button>
+        </div>
+      </div>
+    </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 1: OWNER SCHEDULE EDITOR MODAL (إضافة وتعديل مواعيد الجدول)          -->
+  <!-- ========================================================================= -->
+  <div id="ownerScheduleCardModal" onclick="if(event.target === this) closeOwnerScheduleEditorModal()" class="fixed inset-0 z-[1000000] bg-black/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4 select-none">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md p-5 text-right shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto border border-sky-100">
+      
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-calendar-plus"></i>
+          </span>
+          <h3 id="schedModalTitle" class="text-sm font-black text-slate-800">إضافة موعد كنسي للجدول</h3>
+        </div>
+        <button type="button" onclick="closeOwnerScheduleEditorModal()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveOwnerScheduleEvent(event)" class="space-y-3">
+        <input type="hidden" id="schedEditId">
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">عنوان الموعد / الخدمة *</label>
+          <input required type="text" id="schedEditTitle" placeholder="مثال: القداس الإلهي الصباحي الأول" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اليوم *</label>
+            <select id="schedEditDay" class="w-full px-2.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+              <option value="الأحد">الأحد</option>
+              <option value="الإثنين">الإثنين</option>
+              <option value="الثلاثاء">الثلاثاء</option>
+              <option value="الأربعاء">الأربعاء</option>
+              <option value="الخميس">الخميس</option>
+              <option value="الجمعة" selected>الجمعة</option>
+              <option value="السبت">السبت</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">نوع الموعد *</label>
+            <select id="schedEditCategory" class="w-full px-2.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+              <option value="liturgy">قداس إلهي</option>
+              <option value="vespers">عشية</option>
+              <option value="tasbeha">تسبحة</option>
+              <option value="meeting">اجتماع</option>
+              <option value="class">حصة / فصل</option>
+              <option value="service">خدمة كنسية</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">التوقيت *</label>
+            <input required type="text" id="schedEditTime" placeholder="مثال: ٠٦:٣٠ ص" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">المكان / المذبح *</label>
+            <input required type="text" id="schedEditLocation" placeholder="مثال: مذبح السيدة العذراء" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">الأب الكاهن / المسؤول</label>
+          <input type="text" id="schedEditLeader" placeholder="مثال: القمص أنطونيوس" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">الموضوع أو الملاحظات</label>
+          <textarea id="schedEditTopic" rows="2" placeholder="تفاصيل وموضوع الموعد أو القراءات..." class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-medium text-slate-800 resize-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
+          <button type="button" id="btnSchedDeleteEvent" onclick="deleteScheduleEvent(document.getElementById('schedEditId').value)" class="hidden px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs border border-rose-200 transition cursor-pointer flex items-center gap-1">
+            <i class="fa-regular fa-trash-can"></i>
+            <span>حذف</span>
+          </button>
+          <div class="flex items-center gap-2 mr-auto">
+            <button type="button" onclick="closeOwnerScheduleEditorModal()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">
+              إلغاء
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#0369a1] hover:from-[#0369a1] hover:to-[#075985] text-white text-xs font-black shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-check"></i>
+              <span>حفظ الموعد</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 2: OWNER MEETING EDITOR MODAL (إضافة وتعديل الاجتماعات الكنسية)       -->
+  <!-- ========================================================================= -->
+  <div id="ownerMeetingEditorModal" onclick="if(event.target === this) closeOwnerMeetingEditor()" class="fixed inset-0 z-[1000000] bg-black/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4 select-none">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md p-5 text-right shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto border border-sky-100">
+      
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-sky-100 text-[#0284c7] flex items-center justify-center text-sm">
+            <i class="fa-solid fa-users"></i>
+          </span>
+          <h3 id="meetModalTitle" class="text-sm font-black text-slate-800">إضافة اجتماع كنسي جديد</h3>
+        </div>
+        <button type="button" onclick="closeOwnerMeetingEditor()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveOwnerMeeting(event)" class="space-y-3">
+        <input type="hidden" id="meetEditId">
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">اسم الاجتماع *</label>
+          <input required type="text" id="meetEditTitle" placeholder="مثال: اجتماع الشباب والجامعيين" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الفئة العمرية *</label>
+            <select id="meetEditAge" class="w-full px-2.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+              <option value="حضانة">حضانة (أطفال)</option>
+              <option value="ابتدائي">ابتدائي</option>
+              <option value="إعدادي">إعدادي</option>
+              <option value="ثانوي">ثانوي</option>
+              <option value="شباب">شباب وجامعيين</option>
+              <option value="عام" selected>عام وشعب</option>
+              <option value="سيدات">سيدات</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الميعاد الأسبوعي *</label>
+            <input required type="text" id="meetEditTime" placeholder="مثال: الجمعة ٠٦:٠٠ م" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">المكان / القاعة *</label>
+            <input required type="text" id="meetEditPlace" placeholder="مثال: القاعة الكبرى" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الراعي أو الخادم المسؤول</label>
+            <input type="text" id="meetEditLeader" placeholder="مثال: القس أنطونيوس" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">موضوع الاجتماع أو النبذة</label>
+          <textarea id="meetEditTopic" rows="2" placeholder="وصف الاجتماع وأنشطته ودراساته..." class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-medium text-slate-800 resize-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
+          <button type="button" id="btnMeetDeleteEvent" onclick="deleteMeetingEvent(document.getElementById('meetEditId').value)" class="hidden px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs border border-rose-200 transition cursor-pointer flex items-center gap-1">
+            <i class="fa-regular fa-trash-can"></i>
+            <span>حذف</span>
+          </button>
+          <div class="flex items-center gap-2 mr-auto">
+            <button type="button" onclick="closeOwnerMeetingEditor()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">
+              إلغاء
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#0369a1] hover:from-[#0369a1] hover:to-[#075985] text-white text-xs font-black shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-check"></i>
+              <span>حفظ الاجتماع</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 3: OWNER CLASS EDITOR MODAL (إضافة وتعديل الحصص والفصول)             -->
+  <!-- ========================================================================= -->
+  <div id="ownerClassEditorModal" onclick="if(event.target === this) closeOwnerClassEditor()" class="fixed inset-0 z-[1000000] bg-black/60 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4 select-none">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md p-5 text-right shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto border border-purple-100">
+      
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </span>
+          <h3 id="classModalTitle" class="text-sm font-black text-slate-800">إضافة حصة / فصل جديد</h3>
+        </div>
+        <button type="button" onclick="closeOwnerClassEditor()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveOwnerClass(event)" class="space-y-3">
+        <input type="hidden" id="classEditId">
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">اسم الحصة / الفصل *</label>
+          <input required type="text" id="classEditTitle" placeholder="مثال: فصل ألحان الشمامسة والطقوس" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">المرحلة المستهدفة *</label>
+            <select id="classEditAge" class="w-full px-2.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+              <option value="حضانة">حضانة</option>
+              <option value="ابتدائي">ابتدائي</option>
+              <option value="إعدادي">إعدادي</option>
+              <option value="ثانوي">ثانوي</option>
+              <option value="شباب">شباب</option>
+              <option value="عام" selected>عام لكل الأعمار</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الميعاد الأسبوعي *</label>
+            <input required type="text" id="classEditTime" placeholder="مثال: السبت ٠٥:٠٠ م" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">المكان / الفصل *</label>
+            <input required type="text" id="classEditPlace" placeholder="مثال: فصل المرتلين" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">المعلم أو الخادم المسؤول</label>
+            <input type="text" id="classEditLeader" placeholder="مثال: المعلم إبراهيم" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-bold text-slate-800">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">المنهج أو الموضوع</label>
+          <textarea id="classEditTopic" rows="2" placeholder="المنهج، الترانيم، أو الألحان المقررة..." class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#0284c7] outline-none font-medium text-slate-800 resize-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
+          <button type="button" id="btnClassDeleteEvent" onclick="deleteClassEvent(document.getElementById('classEditId').value)" class="hidden px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs border border-rose-200 transition cursor-pointer flex items-center gap-1">
+            <i class="fa-regular fa-trash-can"></i>
+            <span>حذف</span>
+          </button>
+          <div class="flex items-center gap-2 mr-auto">
+            <button type="button" onclick="closeOwnerClassEditor()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">
+              إلغاء
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white text-xs font-black shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5">
+              <i class="fa-solid fa-check"></i>
+              <span>حفظ الحصة</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Scripts (100% Standalone Local Modules) -->
+  <!-- Global Top-Level Quick Toast Alert (Visible on Auth Screen and inside App) -->
+  <div id="quickToastAlert" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-[#0369a1] text-white border border-[#38bdf8] px-4 py-2.5 rounded-2xl text-xs font-bold shadow-2xl transition-all duration-300 opacity-0 pointer-events-none z-[100000000] flex items-center gap-2 max-w-[90vw] sm:max-w-md text-right">
+    <i class="fa-solid fa-circle-info text-sky-200 shrink-0"></i>
+    <span id="quickToastText"></span>
+  </div>
+
+  <script src="data/churches.data.js"></script>
+  <script src="core/state.js"></script>
+  <script src="core/date-simulator.js"></script>
+  <script src="core/coptic-calendar.js"></script>
+  <script src="core/modal-manager.js"></script>
+  <script src="core/toast.js"></script>
+  <script src="core/pdf-engine.js"></script>
+  <script src="core/router.js"></script>
+  <script src="core/church-backend.js"></script>
+  <script src="core/owner-engine.js"></script>
+  <script src="components/church-selector/church-selector.js"></script>
+  <script src="components/chat-view/chat-view.js"></script>
+  <script src="components/notifications-modal/notifications-modal.js"></script>
+  <script src="components/profile-modal/profile-modal.js"></script>
+  <script src="views/home/home.js"></script>
+  <script src="views/meetings/meetings.js"></script>
+  <script src="views/classes/classes.js"></script>
+  <script src="core/auth-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
